@@ -187,7 +187,7 @@
     });
   }
   function services() {
-    say('Here\'s what our insured team does across all 5 boroughs:\n\n🧼 **Deep Cleaning**: inside appliances, grout, baseboards, behind furniture\n📦 **Move In / Move Out**: deposit-ready, cabinets and appliance interiors included\n🏠 **Airbnb turnovers**: same-day, linens and restocking\n♨️ **Premium Steam Clean**: steam sanitizing for kitchens and baths\n🏗️ **Post Construction**: dust and debris cleanup after renovations\n🏢 **Office, Building & Condo**: after hours, wall washing, stairwells, landings\n\nHome cleaning starts at **$199 + tax** (based on a 1 bedroom, 1 bathroom apartment).', moreChips);
+    say('Here\'s what our insured team does across all 5 boroughs:\n\n🧼 **Deep Cleaning**: grout, baseboards, behind furniture, inside the microwave\n📦 **Move In / Move Out**: deposit-ready, cabinets and appliance interiors included\n🏠 **Airbnb turnovers**: same-day, linens and restocking\n♨️ **Premium Steam Clean**: steam sanitizing for kitchens and baths\n🏗️ **Post Construction**: dust and debris cleanup after renovations\n🏢 **Office, Building & Condo**: after hours, wall washing, stairwells, landings\n\nHome cleaning starts at **$199 + tax** (based on a 1 bedroom, 1 bathroom apartment).', moreChips);
   }
   function areas() {
     say('We clean all 5 boroughs: **Manhattan, Brooklyn, Queens, the Bronx and Staten Island**. Walk-ups, elevator buildings, brownstones, we know NYC homes. 🗽\n\nDrop your zip code in a quote and I\'ll confirm we\'ve got you covered.', moreChips);
@@ -330,7 +330,7 @@
     [/service|offer|do you (do|clean)|airbnb|steam|deep|construction/i, null, services],
     [/book|schedule|appointment|availab|tomorrow|today/i, null, book],
     [/human|person|agent|call|talk|text|phone|number|someone/i, null, human],
-    [/walls?|cabinet|window|laundry|oven|fridge|organiz/i, 'Great question! Deep cleans include inside appliances, but some items like walls, inside cabinets (outside of move-outs), laundry and organizing can be extras. Our team will confirm exactly what you need. Want a quote?', 'quote'],
+    [/walls?|cabinet|window|laundry|oven|fridge|organiz/i, 'Great question! Deep cleans do not include walls or the inside of the fridge and oven. Inside fridge and oven come with our Kitchen Steam Cleaning, Premium Steam Clean and Move In / Move Out. Walls, inside cabinets (outside of move-outs), laundry and organizing can be extras. Our team will confirm exactly what you need. Want a quote?', 'quote'],
     [/^(hi|hey|hello|hola|yo|good (morning|afternoon|evening))\b/i, 'Hey! 👋 What can I help you with today?', 'menu'],
     [/thank|thx|awesome|great|perfect|cool/i, 'Anytime! 💙 Anything else I can help with?', 'menu']
   ];
