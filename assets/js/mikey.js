@@ -187,7 +187,7 @@
     });
   }
   function services() {
-    say('Here\'s what our insured team does across all 5 boroughs:\n\n🧼 **Deep Cleaning**: grout, baseboards, behind furniture, inside the microwave\n📦 **Move In / Move Out**: deposit-ready, cabinets and appliance interiors included\n🏠 **Airbnb turnovers**: same-day, linens and restocking\n♨️ **Premium Steam Clean**: steam sanitizing for kitchens and baths\n🏗️ **Post Construction**: dust and debris cleanup after renovations\n🏢 **Office, Building & Condo**: after hours, wall washing, stairwells, landings\n\nHome cleaning starts at **$199 + tax** (based on a 1 bedroom, 1 bathroom apartment).', moreChips);
+    say('Here\'s what our insured team does across all 5 boroughs:\n\n🧼 **Deep Cleaning**: grout, baseboards, behind furniture, inside the microwave\n📦 **Move In / Move Out**: deposit-ready, cabinets and appliance interiors included\n🏠 **Airbnb turnovers**: same-day, linens and restocking\n♨️ **Premium Steam Clean**: steam for the whole home, inside oven and fridge included\n🍳 **Kitchen Steam Cleaning**: inside fridge and oven included, starting at $189 + tax\n🚿 **Bathroom Steam**: add steam to any Deep Cleaning, starting at $89 + tax\n📅 **Monthly plans**: one Deep Cleaning a month\n🏗️ **Post Construction**: dust and debris cleanup after renovations\n🏢 **Office, Building & Condo**: after hours, wall washing, stairwells, landings\n\nHome cleaning starts at **$199 + tax** (based on a 1 bedroom, 1 bathroom apartment). All prices: https://www.cleancleanersnyc.com/pricing/', moreChips);
   }
   function areas() {
     say('We clean all 5 boroughs: **Manhattan, Brooklyn, Queens, the Bronx and Staten Island**. Walk-ups, elevator buildings, brownstones, we know NYC homes. 🗽\n\nDrop your zip code in a quote and I\'ll confirm we\'ve got you covered.', moreChips);
@@ -314,23 +314,29 @@
 
   // ===== FREE TEXT: local brain (Phase 1) =====
   var BRAIN = [
-    [/price|cost|how much|rate|quote|charge|\$/i, 'Home cleaning starts at **$199 + tax** (based on a 1 bedroom, 1 bathroom apartment). Your exact price depends on size and service, and you\'ll see it right away when you book. Want a quick quote?', 'quote'],
+    [/kitchen|oven|fridge|refrigerator|stove|grease/i, 'Our **Kitchen Steam Cleaning** starts at **$189 + tax** and includes the **inside of your fridge and oven**, plus stovetop, range hood, backsplash and floor steamed. (Starting price based on a standard kitchen in a 1 bedroom, 1 bathroom apartment.) Details: https://www.cleancleanersnyc.com/kitchen-steam-cleaning/\n\nNote: a regular Deep Cleaning does not include the inside of the fridge and oven.', 'quote'],
+    [/bathroom|grout|tile|shower|limescale|mold/i, 'Our Deep Cleaning already includes a deep bathtub and shower scrub, limescale removal, glass doors and tile grout. Want it steamed? Add **steam starting at $89 + tax** to any Deep Cleaning or Move In / Move Out. Details: https://www.cleancleanersnyc.com/bathroom-steam-cleaning/', 'quote'],
+    [/what('?s| is) included|checklist|deep clean(ing)? (include|cover)|what do you clean/i, 'Our **Deep Cleaning** covers every room: kitchen (counters, backsplash, sink, stovetop and burner degreasing, range hood, microwave inside and out, appliance and cabinet exteriors), bathrooms (deep tub and shower scrub, limescale, glass doors, grout, fixtures, exhaust fan) and bedrooms and living areas (interior windows and sills, ceiling fans, light fixtures, vents, blinds, detailed baseboards and door frames, under furniture and behind appliances), plus all floors.\n\nNot included: walls, inside the fridge and oven, inside cabinets. Full list: https://www.cleancleanersnyc.com/deep-cleaning/', 'quote'],
+    [/job|hiring|work for you|career|apply|employment/i, 'We\'re hiring cleaners across NYC! Apply in 2 minutes here: https://www.cleancleanersnyc.com/careers/', 'more'],
+    [/\bpets?\b|\bdogs?\b|\bcats?\b|pet hair/i, 'Pets are welcome! 🐶🐱 We give extra attention to pet hair on floors and rugs, and eco-friendly supplies are available on request. Tell us about your pets when you book. More: https://www.cleancleanersnyc.com/pet-friendly-cleaning/', 'quote'],
+    [/eco|green|natural|non.?toxic|organic/i, 'Yes! Eco-friendly supplies are available on request, and our steam services clean with heat and water. More: https://www.cleancleanersnyc.com/eco-friendly-cleaning/', 'quote'],
+    [/price|cost|how much|rate|quote|charge|\$/i, 'Starting prices (based on a 1 bedroom, 1 bathroom apartment, all + tax):\n\n🧽 Basic: **$199**\n🧼 Deep Cleaning All-Included: **$250**\n♨️ Premium Steam Clean: **$325**\n🍳 Kitchen Steam Cleaning: **$189**\n\nYou\'ll see your exact price right away when you book. All prices: https://www.cleancleanersnyc.com/pricing/', 'quote'],
     [/deposit/i, 'Yes, a deposit is required to hold your booking. The rest is due after your cleaning.', 'more'],
     [/suppl|product|equipment|bring|vacuum|chemical/i, 'Yes! We bring all supplies and professional products to every job. You don\'t need to provide anything. 🧴', 'more'],
     [/insur|coi|licens|bond/i, 'We\'re fully insured with General Liability and Workers\' Compensation, BBB accredited, and we can issue a certificate of insurance (COI) for your building. ✅', 'more'],
     [/happy|re-?clean|guarantee|satisf|complain|refund/i, 'Not happy? Tell us within 24 hours and we\'ll come back for a **free re-clean within 24 to 48 hours**. 💙', 'more'],
     [/be home|at home|key|doorman|lockbox|be there|access/i, 'You don\'t need to be home! Many clients leave a key with the doorman or use a lockbox. We\'ll confirm access when you book.', 'more'],
     [/pay|card|venmo|zelle|cash|apple pay/i, 'We accept Visa, Mastercard, Amex, Discover, Apple Pay, Google Pay, Stripe, Zelle and Venmo. We don\'t accept cash.', 'more'],
-    [/month|subscri|recurr|weekly|biweekly|plan/i, 'Yes, we have monthly plans that include one deep clean a month. Text or call (929) 760-5230 to set one up!', 'more'],
+    [/month|subscri|recurr|weekly|biweekly|plan/i, 'Yes! Our monthly plans include one Deep Cleaning a month, starting at $250 + tax per cleaning. Text or call (929) 760-5230 to set one up. More: https://www.cleancleanersnyc.com/recurring-cleaning/', 'more'],
     [/hour|open|close|time|when are you/i, 'Our team is available Mon to Fri 8am to 6pm, Sat 9am to 5pm and Sun 10am to 4pm. I\'m here 24/7 though! 😄', 'more'],
     [/move|moving|piece of cake/i, null, moving],
     [/office|commercial|building|condo|stair|landlord|property/i, null, commercial],
     [/refer|friend|discount|promo|coupon|\bcode\b|\bdeals?\b|\boff\b/i, null, refer],
     [/area|borough|serve|manhattan|brooklyn|queens|bronx|staten|zip|location/i, null, areas],
     [/service|offer|do you (do|clean)|airbnb|steam|deep|construction/i, null, services],
-    [/book|schedule|appointment|availab|tomorrow|today/i, null, book],
+    [/book|schedule|appointment|availab|tomorrow|today|next.?day|same.?day|asap|urgent/i, null, book],
     [/human|person|agent|call|talk|text|phone|number|someone/i, null, human],
-    [/walls?|cabinet|window|laundry|oven|fridge|organiz/i, 'Great question! Deep cleans do not include walls or the inside of the fridge and oven. Inside fridge and oven come with our Kitchen Steam Cleaning, Premium Steam Clean and Move In / Move Out. Walls, inside cabinets (outside of move-outs), laundry and organizing can be extras. Our team will confirm exactly what you need. Want a quote?', 'quote'],
+    [/walls?|cabinet|window|laundry|organiz/i, 'Great question! Deep cleans do not include walls or the inside of the fridge and oven. Inside fridge and oven come with our Kitchen Steam Cleaning, Premium Steam Clean and Move In / Move Out. Walls, inside cabinets (outside of move-outs), laundry and organizing can be extras. Our team will confirm exactly what you need. Want a quote?', 'quote'],
     [/^(hi|hey|hello|hola|yo|good (morning|afternoon|evening))\b/i, 'Hey! 👋 What can I help you with today?', 'menu'],
     [/thank|thx|awesome|great|perfect|cool/i, 'Anytime! 💙 Anything else I can help with?', 'menu']
   ];
