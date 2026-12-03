@@ -1,7 +1,7 @@
 /* Clean Cleaners NYC conversion helpers: Google stars + monthly savings banner */
 (function(){
   var GMAP='https://www.google.com/maps/search/?api=1&query=CLEAN+CLEANERS+NYC+LLC+2171+68th+St+Brooklyn+NY+11204';
-  var css='.cc-stars{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid #D6E2F2;color:#1B2140;font:700 14px/1.2 Manrope,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(42,52,97,.08)}'+
+  var css='.cc-stars{display:inline-flex;align-self:flex-start;width:fit-content;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid #D6E2F2;color:#1B2140;font:700 14px/1.2 Manrope,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(42,52,97,.08)}'+
   '.cc-stars .s{color:#F5B400;letter-spacing:1px;font-size:16px}.cc-stars .g{font-weight:800;color:#2A3461}.cc-stars:hover{border-color:#2DA8DD}'+
   '.cc-month{margin:0 auto;max-width:1180px;padding:0 20px}.cc-month .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(120deg,#2A3461,#1E2A55);color:#fff;border-radius:22px;padding:22px 26px}'+
   '.cc-month b.t{font:800 clamp(18px,2.2vw,24px)/1.25 Montserrat,sans-serif}.cc-month .sv{display:inline-block;background:#2DA8DD;color:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;margin-left:6px}'+
