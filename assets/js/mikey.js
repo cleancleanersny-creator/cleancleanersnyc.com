@@ -446,4 +446,25 @@
     }, 7000);
   }
   var peeks = 0, pk = setInterval(function () { if (panel.classList.contains('open') || ++peeks > 3) { if (peeks > 3) clearInterval(pk); return; } peek(); }, 25000);
+
+  // Auto-open on service and pricing pages: "Want your exact price?" (once per visit)
+  var AUTO_LIVE = false;
+  var mkPath = location.pathname;
+  var mkSvc = mkPath !== '/' && !/(partner|portal|gift|creator|careers|policies|referral|refer-a-friend|realtor|dispatch|blog|about|insurance|reviews)/.test(mkPath);
+  if ((window.MIKEY_AUTO || (AUTO_LIVE && mkSvc)) && !store('mk_auto')) {
+    setTimeout(function () {
+      if (panel.classList.contains('open') || started) return;
+      store('mk_auto', '1'); track('mikey_auto_open');
+      if (tease) { tease.remove(); tease = null; }
+      if (window.innerWidth <= 560) {
+        tease = el('div', 'mk-tease', '<b>Want your exact price? 💬</b><br>Tap me, it takes about 60 seconds.<button aria-label="Dismiss">&times;</button>');
+        tease.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') { tease.remove(); tease = null; return; } openChat(); });
+        document.body.appendChild(tease); peek();
+        return;
+      }
+      started = true;
+      panel.classList.add('open'); launch.style.display = 'none';
+      say('Hey, I\'m Mikey Clean 👋 Want your exact price? Tell me your home size and I\'ll show you in about 60 seconds.', function () { startQuote(); });
+    }, 20000);
+  }
 })();
