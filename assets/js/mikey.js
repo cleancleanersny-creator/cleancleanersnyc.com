@@ -327,7 +327,7 @@
     [/happy|re-?clean|guarantee|satisf|complain|refund/i, 'Not happy? Tell us within 24 hours and we\'ll come back for a **free re-clean within 24 to 48 hours**. 💙', 'more'],
     [/be home|at home|key|doorman|lockbox|be there|access/i, 'You don\'t need to be home! Many clients leave a key with the doorman or use a lockbox. We\'ll confirm access when you book.', 'more'],
     [/pay|card|venmo|zelle|cash|apple pay/i, 'We accept Visa, Mastercard, Amex, Discover, Apple Pay, Google Pay, Stripe, Zelle and Venmo. We don\'t accept cash.', 'more'],
-    [/month|subscri|recurr|weekly|biweekly|plan/i, 'Yes! Our monthly plans include one cleaning a month, starting at $169 + tax per cleaning. Text or call (929) 760-5230 to set one up. More: https://www.cleancleanersnyc.com/recurring-cleaning/', 'more'],
+    [/month|subscri|recurr|weekly|biweekly|plan/i, 'Yes! Our monthly plans include one cleaning a month, starting at $169 + tax per cleaning. We recommend starting with a Deep Cleaning to reset your home, then the monthly plan keeps it clean. Text or call (929) 760-5230 to set one up. More: https://www.cleancleanersnyc.com/recurring-cleaning/', 'more'],
     [/hour|open|close|time|when are you/i, 'Our team is available Mon to Fri 8am to 6pm, Sat 9am to 5pm and Sun 10am to 4pm. I\'m here 24/7 though! 😄', 'more'],
     [/move|moving|piece of cake/i, null, moving],
     [/office|commercial|building|condo|stair|landlord|property/i, null, commercial],
