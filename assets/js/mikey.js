@@ -448,7 +448,7 @@
   var peeks = 0, pk = setInterval(function () { if (panel.classList.contains('open') || ++peeks > 3) { if (peeks > 3) clearInterval(pk); return; } peek(); }, 25000);
 
   // Auto-open on service and pricing pages: "Want your exact price?" (once per visit)
-  var AUTO_LIVE = false;
+  var AUTO_LIVE = true;
   var mkPath = location.pathname;
   var mkSvc = mkPath !== '/' && !/(partner|portal|gift|creator|careers|policies|referral|refer-a-friend|realtor|dispatch|blog|about|insurance|reviews)/.test(mkPath);
   if ((window.MIKEY_AUTO || (AUTO_LIVE && mkSvc)) && !store('mk_auto')) {
