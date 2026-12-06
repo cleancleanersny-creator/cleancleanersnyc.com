@@ -30,3 +30,16 @@
     if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(sec,anchor.nextSibling);
   }
 })();
+
+/* Conversion tracking: Book, Call, Text and Email clicks */
+(function(){
+  function send(n,p){try{if(window.gtag)window.gtag('event',n,Object.assign({transport_type:'beacon',page_path:location.pathname},p||{}))}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href')||'',label=(a.textContent||'').trim().slice(0,60);
+    if(/zenbooker\.com|(^|\/)book\.html/.test(h))send('book_click',{link_text:label});
+    else if(/^tel:/.test(h))send('call_click',{link_text:label});
+    else if(/^sms:/.test(h))send('text_click',{link_text:label});
+    else if(/^mailto:/.test(h))send('email_click',{link_text:label});
+  },true);
+})();
