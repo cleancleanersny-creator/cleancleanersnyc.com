@@ -74,5 +74,32 @@
 <div class="mbar"><a class="btn btn-primary" href="https://widget.zenbooker.com/book/cleancleanersnycllc">Book Now</a><a class="btn btn-ghost" href="tel:+19297605230">Call</a></div>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/convert.js"></script>
+<script id="cc-apply-js">
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbxLQHY7DsF5_yIf0OneaLWHx6zGSX3oaaitd1b37ofNmtRmhuZk3ljZbB7PYjyOz5Fj/exec';
+  var f=document.querySelector('form[action*="formsubmit.co"]');if(!f)return;
+  var msg=document.createElement('div');msg.setAttribute('role','status');msg.style.cssText='display:none;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:600;line-height:1.5';f.appendChild(msg);
+  function show(html,ok){msg.innerHTML=html;msg.style.display='block';msg.style.background=ok?'#E7F7EE':'#FFF6D6';msg.style.color=ok?'#14532D':'#5A4A12';}
+  function ev(n){try{if(window.gtag)gtag('event',n);}catch(e){}}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=f.querySelector('button[type=submit],input[type=submit]');var label=btn?btn.textContent:'';
+    if(btn){btn.disabled=true;btn.textContent='Sending...';}
+    var v=function(k){var el=f.elements[k];return el?String(el.value||'').trim():'';};
+    var hp=f.elements['_honey'];
+    var data={type:'careers',page:location.pathname,name:v('Name'),phone:v('Phone'),email:v('email'),borough:v('Borough'),experience:v('Experience'),languages:v('Languages'),availability:v('Availability')};
+    if(hp&&hp.value)data._honey=hp.value;
+    var done=function(){if(btn){btn.disabled=false;btn.textContent=label;}};
+    var ok=function(){done();f.reset();show('Thank you! We received your application and will contact you soon.',true);ev('job_application');};
+    var summary='Name: '+data.name+'\nPhone: '+data.phone+'\nEmail: '+data.email+'\nBorough: '+data.borough+'\nExperience: '+data.experience+'\nLanguages: '+data.languages+'\nAvailability: '+data.availability;
+    var fail=function(){done();var b=encodeURIComponent('Job application\n'+summary);
+      show('Sorry, our form is having a problem right now. Please send your application by text so we get it right away: <a href="sms:+19297605230?&body='+b+'" style="font-weight:800;color:#1E8FC2">Send by text</a> or email <a href="mailto:hello@cleancleanersnyc.com?subject=Job%20application&body='+b+'" style="font-weight:800;color:#1E8FC2">hello@cleancleanersnyc.com</a>.',false);ev('job_application_fallback');};
+    var backup=function(){var fs={};Object.keys(data).forEach(function(k){fs[k]=data[k];});fs._subject='New cleaner job application';fs._template='table';
+      return fetch('https://formsubmit.co/ajax/hello@cleancleanersnyc.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fs)}).then(function(r){return r.json();}).then(function(j){if(j&&(j.success===true||j.success==='true'))ok();else fail();}).catch(fail);};
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+      .then(function(r){return r.json();}).then(function(j){if(j&&j.ok)ok();else backup();}).catch(backup);
+  });
+})();
+</script>
 </body>
 </html>

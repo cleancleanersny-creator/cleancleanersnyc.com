@@ -8,6 +8,7 @@
 
   // ===== CONFIG =====
   var MIKEY_API = window.MIKEY_API_OVERRIDE || ''; // Paste the Apps Script web app URL here to enable Phase 2 (AI + Google Sheet)
+  var FORMS_API = 'https://script.google.com/macros/s/AKfycbxLQHY7DsF5_yIf0OneaLWHx6zGSX3oaaitd1b37ofNmtRmhuZk3ljZbB7PYjyOz5Fj/exec'; // Website Forms API (Apps Script): saves leads to the sheet + emails hello@
   var LEAD_FALLBACK = 'https://formsubmit.co/ajax/hello@cleancleanersnyc.com';
   var BOOK_URL = 'https://widget.zenbooker.com/book/cleancleanersnycllc';
   var PHONE = '+19297605230', PHONE_TXT = '(929) 760-5230';
@@ -277,6 +278,8 @@
     data.time_ny = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
     data.transcript = history.slice(-20).map(function (m) { return (m.role === 'user' ? 'Visitor: ' : 'Mikey: ') + m.content; }).join('\n');
     track('mikey_lead', { service: data.service || '' });
+    var payload = { type: 'lead', page: location.pathname }; Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+    if (FORMS_API && !MIKEY_API) { return fetch(FORMS_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok) return fallback(data); }).catch(function () { return fallback(data); }); }
     if (MIKEY_API) {
       return fetch(MIKEY_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'lead', lead: data }) }).catch(function () { return fallback(data); });
     }
