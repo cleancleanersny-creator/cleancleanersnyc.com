@@ -63,12 +63,12 @@
 #cc-calc .solar i{height:20px;background:linear-gradient(160deg,#3B2F2A,#1E1714);border-radius:2px;display:block}
 #cc-calc .lcdw{background:#151B42;border-radius:16px;padding:9px;box-shadow:inset 0 3px 8px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.1)}
 #cc-calc .lcd{position:relative;background:linear-gradient(180deg,#D3E8F1 0%,#BFDCE9 100%);border-radius:9px;padding:10px 14px 9px;box-shadow:inset 0 3px 7px rgba(20,40,70,.35);color:#1B2550;overflow:hidden}
-#cc-calc .lcd .r1{display:flex;justify-content:space-between;font:700 12px/1 DSEG14,monospace;letter-spacing:1px;text-transform:uppercase}
+#cc-calc .lcd .r1{display:flex;justify-content:space-between;font:800 11.5px/1 Orbitron,Montserrat,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
 #cc-calc .lcd .dig{position:relative;display:flex;justify-content:flex-end;align-items:flex-end;margin:10px 0 6px;height:64px}
 #cc-calc .lcd .cur{font:800 30px/1 Montserrat,sans-serif;margin:0 6px 6px 0}
-#cc-calc .lcd .num{position:relative;font:700 60px/1 DSEG7,Orbitron,monospace;text-align:right;min-width:3.4em}
+#cc-calc .lcd .num{position:relative;font:700 60px/1 DSEG7,Orbitron,monospace;text-align:right}
 #cc-calc .lcd .num .ghost{position:absolute;right:0;bottom:0;opacity:.09}
-#cc-calc .lcd .r3{display:flex;justify-content:space-between;font:700 11px/1 DSEG14,monospace;letter-spacing:1px}
+#cc-calc .lcd .r3{display:flex;justify-content:space-between;font:800 10.5px/1 Orbitron,Montserrat,sans-serif;letter-spacing:1.5px}
 #cc-calc .kl{color:#AFC0EA;font:800 10px/1 Montserrat,sans-serif;letter-spacing:2.5px;margin:16px 4px 8px;text-transform:uppercase}
 #cc-calc .keys{display:grid;gap:10px}
 #cc-calc .k5{grid-template-columns:repeat(5,1fr);gap:8px}
@@ -106,7 +106,7 @@
 </div>
 <div class="calc" role="group" aria-label="Cleaning price calculator">
 <div class="top"><div><div class="logo">CLEAN CLEANERS <span>NYC</span></div><span class="model">INSTANT PRICE CALCULATOR</span></div><div class="solar" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-<div class="lcdw"><div class="lcd" aria-live="polite"><div class="r1"><span id="cc-lcd-s">Deep cleaning</span><span id="cc-lcd-r">1BD 1BA</span></div>
+<div class="lcdw"><div class="lcd" aria-live="polite"><div class="r1"><span id="cc-lcd-s">Deep cleaning</span><span id="cc-lcd-r">1 BED · 1 BATH</span></div>
 <div class="dig"><span class="cur">$</span><span class="num"><span class="ghost" aria-hidden="true">888</span><span id="cc-price">250</span></span></div>
 <div class="r3"><span>STARTING AT</span><span>+ TAX</span></div></div></div>
 <div class="kl">Service</div>
@@ -138,7 +138,7 @@ function roll(to){cancelAnimationFrame(anim);var from=shown,t0=null,el=document.
 function render(){var x=P[st.s],price=x.b;if(x.br)price+=x.br[st.b-1]+x.ba[st.a-1];
  root.querySelectorAll('.k4').forEach(function(g){g.classList.toggle('dis',!x.br)});
  document.getElementById('cc-name').textContent=x.n;document.getElementById('cc-inc').textContent=x.inc;
- document.getElementById('cc-lcd-s').textContent=x.d;document.getElementById('cc-lcd-r').textContent=x.br?(st.b+'BD '+st.a+'BA'):'KITCHEN';
+ document.getElementById('cc-lcd-s').textContent=x.d;document.getElementById('cc-lcd-r').textContent=x.br?(st.b+' BED · '+st.a+' BATH'):'KITCHEN';
  document.getElementById('cc-note').textContent=x.br?'Starting price for the home size you picked, + tax. Extras like inside cabinets can be added when you book. A deposit is required to hold your date.':'Starting price based on a standard kitchen in a 1 bedroom, 1 bathroom apartment, + tax. A deposit is required to hold your date.';
  var tip=document.getElementById('cc-tip');
  if(st.s==='deep'||st.s==='basic'){tip.hidden=false;tip.innerHTML='<b>Want it every month?</b> Our monthly cleaning service starts at $169 + tax per cleaning (1 bedroom, 1 bathroom). <a href="../'+REL+'recurring-cleaning/">See monthly plans</a>';}else tip.hidden=true;
