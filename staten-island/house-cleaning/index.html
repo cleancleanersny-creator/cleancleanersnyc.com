@@ -47,6 +47,108 @@
 <div class="tags"><span class="tag">BBB Accredited</span><span class="tag">Fully insured</span><span class="tag">Free re-clean guarantee</span></div></div>
 <div class="hero-img"><img src="../../assets/img/kitchen-deep-clean.webp" alt="Staten Island kitchen after a Clean Cleaners NYC deep clean" width="720" height="900"></div>
 </div></div></section>
+<section class="section white" id="cc-calc" data-default="basic" style="padding:64px 0"><div class="wrap">
+<style>
+@font-face{font-family:'DSEG7';src:url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'DSEG14';src:url('https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG14-Classic/DSEG14Classic-Bold.woff2') format('woff2');font-display:swap}
+#cc-calc .cg{display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:center}
+#cc-calc .calc{position:relative;background:linear-gradient(160deg,#36437D 0%,#2A3461 40%,#1C2350 100%);border-radius:30px 30px 38px 38px;padding:20px 20px 26px;box-shadow:0 34px 60px rgba(28,35,80,.38),inset 0 2px 0 rgba(255,255,255,.14),inset 0 -8px 0 rgba(0,0,0,.28),inset 2px 0 0 rgba(255,255,255,.05)}
+#cc-calc .top{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px}
+#cc-calc .logo{font:900 13px/1 Montserrat,sans-serif;letter-spacing:2.5px;color:#fff}#cc-calc .logo span{color:#2DA8DD}
+#cc-calc .model{display:block;font:700 9px/1 Montserrat,sans-serif;letter-spacing:2px;color:#8FA0CF;margin-top:5px}
+#cc-calc .solar{display:grid;grid-template-columns:repeat(4,22px);gap:2px;padding:3px;background:#12173A;border-radius:5px;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+#cc-calc .solar i{height:20px;background:linear-gradient(160deg,#3B2F2A,#1E1714);border-radius:2px;display:block}
+#cc-calc .lcdw{background:#151B42;border-radius:16px;padding:9px;box-shadow:inset 0 3px 8px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.1)}
+#cc-calc .lcd{position:relative;background:linear-gradient(180deg,#D3E8F1 0%,#BFDCE9 100%);border-radius:9px;padding:10px 14px 9px;box-shadow:inset 0 3px 7px rgba(20,40,70,.35);color:#1B2550;overflow:hidden}
+#cc-calc .lcd .r1{display:flex;justify-content:space-between;font:800 11.5px/1 Orbitron,Montserrat,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+#cc-calc .lcd .dig{position:relative;display:flex;justify-content:flex-end;align-items:flex-end;margin:10px 0 6px;height:64px}
+#cc-calc .lcd .cur{font:800 30px/1 Montserrat,sans-serif;margin:0 6px 6px 0}
+#cc-calc .lcd .num{position:relative;font:700 60px/1 DSEG7,Orbitron,monospace;text-align:right}
+#cc-calc .lcd .num .ghost{position:absolute;right:0;bottom:0;opacity:.09}
+#cc-calc .lcd .r3{display:flex;justify-content:space-between;font:800 10.5px/1 Orbitron,Montserrat,sans-serif;letter-spacing:1.5px}
+#cc-calc .kl{color:#AFC0EA;font:800 10px/1 Montserrat,sans-serif;letter-spacing:2.5px;margin:16px 4px 8px;text-transform:uppercase}
+#cc-calc .keys{display:grid;gap:10px}
+#cc-calc .k5{grid-template-columns:repeat(5,1fr);gap:8px}
+#cc-calc .krow{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;margin-top:10px}
+#cc-calc .krow .tag2{height:52px;border-radius:12px;background:#1A2150;color:#8FA0CF;display:flex;align-items:center;justify-content:center;font:800 11px/1.1 Montserrat,sans-serif;letter-spacing:1.5px;text-align:center;box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+#cc-calc .k4{grid-template-columns:repeat(4,1fr)}
+#cc-calc .key{appearance:none;border:0;cursor:pointer;border-radius:14px;min-height:52px;padding:6px 4px;font:800 22px/1 Montserrat,sans-serif;color:#2A3461;background:linear-gradient(180deg,#FFFFFF 0%,#E9EEF7 100%);box-shadow:0 5px 0 #9AA8C8,0 9px 14px rgba(0,0,0,.28);transition:transform .06s,box-shadow .06s,background .15s}
+#cc-calc .key:active{transform:translateY(4px);box-shadow:0 1px 0 #9AA8C8,0 3px 6px rgba(0,0,0,.25)}
+#cc-calc .k5 .key{min-height:46px;font:800 11px/1.15 Montserrat,sans-serif;letter-spacing:.5px;color:#fff;background:linear-gradient(180deg,#4B5A99 0%,#3A4782 100%);box-shadow:0 5px 0 #222A5C,0 8px 12px rgba(0,0,0,.3);text-transform:uppercase}
+#cc-calc .k5 .key small{display:block;font:700 8.5px/1.1 Manrope,sans-serif;letter-spacing:.2px;color:#C9D2EA;text-transform:none;margin-top:3px}
+#cc-calc .k5 .key:active{box-shadow:0 1px 0 #222A5C}
+#cc-calc .key.on{background:linear-gradient(180deg,#5CC6EE 0%,#2DA8DD 100%);color:#fff;box-shadow:0 5px 0 #1A7DA8,0 9px 16px rgba(45,168,221,.45)}
+#cc-calc .key.on small{color:#E8F8FF}
+#cc-calc .key:focus-visible{outline:3px solid #9FDCF5;outline-offset:2px}
+#cc-calc .k4.dis{opacity:.35;pointer-events:none}
+#cc-calc .kbot{display:grid;grid-template-columns:72px 1fr;gap:10px;margin-top:18px}
+#cc-calc .key.clr{font-size:18px;color:#fff;background:linear-gradient(180deg,#5B6386 0%,#464E72 100%);box-shadow:0 5px 0 #2B3150,0 8px 12px rgba(0,0,0,.3)}
+#cc-calc .key.eq{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;min-height:60px;font:800 18px/1 Montserrat,sans-serif;color:#fff;background:linear-gradient(180deg,#5CC6EE 0%,#2DA8DD 100%);box-shadow:0 6px 0 #1A7DA8,0 10px 18px rgba(45,168,221,.5)}
+#cc-calc .key.eq b{font-size:30px;line-height:1}
+#cc-calc .side h2{margin:6px 0 10px}#cc-calc .side .inc{background:#F6F8FB;border:1.5px solid #D6E2F2;border-radius:18px;padding:16px 18px;color:#1B2140;font-size:15px;line-height:1.55;margin-top:18px}
+#cc-calc .side .inc b{color:var(--navy)}#cc-calc .tip{margin-top:12px;background:#DDF1FA;border-radius:16px;padding:12px 16px;font-size:14.5px;color:#1B2140}#cc-calc .tip a{font-weight:800;color:#1E8FC2}
+#cc-calc .fine{font-size:12.5px;color:var(--muted);margin-top:12px}
+@media(max-width:900px){#cc-calc .cg{grid-template-columns:1fr;gap:28px}#cc-calc .calc{max-width:420px;margin:0 auto;width:100%}#cc-calc .side{order:2}}
+@media(max-width:380px){#cc-calc .k5 .key{font-size:9.5px}#cc-calc .krow,#cc-calc .kbot{grid-template-columns:58px 1fr}#cc-calc .lcd .num{font-size:50px}}
+</style>
+<div class="cg">
+<div class="side">
+<span class="eyebrow">Instant price calculator</span>
+<h2>See your price in 10 seconds</h2>
+<p style="color:var(--muted);margin:0;font-size:17px">Tap your cleaning, then your bedrooms and bathrooms. No email, no waiting for a quote.</p>
+<div class="inc" aria-live="polite"><b id="cc-name">Deep Cleaning All-Included</b><br><span id="cc-inc"></span></div>
+<div class="tip" id="cc-tip" hidden></div>
+<p class="fine" id="cc-note"></p>
+<p class="fine">Studio? Tap 1 bedroom. 5 or more bedrooms? Call or text <a href="tel:+19297605230" style="font-weight:800">(929) 760-5230</a> for a quote.</p>
+</div>
+<div class="calc" role="group" aria-label="Cleaning price calculator">
+<div class="top"><div><div class="logo">CLEAN CLEANERS <span>NYC</span></div><span class="model">INSTANT PRICE CALCULATOR</span></div><div class="solar" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+<div class="lcdw"><div class="lcd" aria-live="polite"><div class="r1"><span id="cc-lcd-s">Deep cleaning</span><span id="cc-lcd-r">1 BED · 1 BATH</span></div>
+<div class="dig"><span class="cur">$</span><span class="num"><span class="ghost" aria-hidden="true">888</span><span id="cc-price">250</span></span></div>
+<div class="r3"><span>STARTING AT</span><span>+ TAX</span></div></div></div>
+<div class="kl">Service</div>
+<div class="keys k5" data-k="s" role="radiogroup" aria-label="Service">
+<button type="button" class="key" role="radio" data-v="basic">Basic</button>
+<button type="button" class="key" role="radio" data-v="deep">Deep<small>Popular</small></button>
+<button type="button" class="key" role="radio" data-v="move">Move<small>In / Out</small></button>
+<button type="button" class="key" role="radio" data-v="steam">Steam<small>Premium</small></button>
+<button type="button" class="key" role="radio" data-v="kitchen">Kitchen<small>Steam</small></button>
+</div>
+<div class="krow"><span class="tag2">BED<br>ROOMS</span><div class="keys k4" data-k="b" role="radiogroup" aria-label="Bedrooms"><button type="button" class="key" role="radio" data-v="1">1</button><button type="button" class="key" role="radio" data-v="2">2</button><button type="button" class="key" role="radio" data-v="3">3</button><button type="button" class="key" role="radio" data-v="4">4</button></div></div>
+<div class="krow"><span class="tag2">BATH<br>ROOMS</span><div class="keys k4" data-k="a" role="radiogroup" aria-label="Bathrooms"><button type="button" class="key" role="radio" data-v="1">1</button><button type="button" class="key" role="radio" data-v="2">2</button><button type="button" class="key" role="radio" data-v="3">3</button><button type="button" class="key" role="radio" data-v="4">4</button></div></div>
+<div class="kbot"><button type="button" class="key clr" id="cc-c" aria-label="Reset calculator">AC</button><a class="key eq" id="cc-book" href="/book.html"><b>=</b> BOOK AT THIS PRICE</a></div>
+</div>
+</div></div>
+<script>
+(function(){
+var P={basic:{n:'Basic Cleaning',d:'Basic cleaning',b:199,br:[0,20,35,50],ba:[0,25,50,120],inc:'Kitchen, bathrooms, dusting, floors and trash out. Baseboards included.'},
+deep:{n:'Deep Cleaning All-Included',d:'Deep cleaning',b:250,br:[0,30,65,105],ba:[0,20,40,60],inc:'Top to bottom: degreasing, grout, interior windows and sills, baseboards, fans and vents. Not included: walls, inside fridge and oven, inside cabinets.'},
+move:{n:'Move In / Move Out Cleaning',d:'Move in / out',b:289,br:[0,30,65,105],ba:[0,20,40,60],inc:'Deposit-ready deep clean. Inside cabinets and appliances included.'},
+steam:{n:'Premium Steam Clean',d:'Premium steam',b:325,br:[0,30,65,105],ba:[0,20,40,60],inc:'Our top tier: steam on grout, tile, stovetop and floors. Inside oven, fridge and microwave included.'},
+kitchen:{n:'Kitchen Steam Cleaning',d:'Kitchen steam',b:189,br:null,inc:'Just the kitchen, steamed top to bottom. Inside fridge and inside oven included.'}};
+var REL='/',root=document.getElementById('cc-calc'),DEF=root.getAttribute('data-default')||'deep',st={s:DEF,b:1,a:1},shown=250,anim;
+function track(n,p){try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}}
+function roll(to){cancelAnimationFrame(anim);var from=shown,t0=null,el=document.getElementById('cc-price');
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){shown=to;el.textContent=to;return}
+ function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/380),v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)anim=requestAnimationFrame(f);else shown=to}
+ anim=requestAnimationFrame(f)}
+function render(){var x=P[st.s],price=x.b;if(x.br)price+=x.br[st.b-1]+x.ba[st.a-1];
+ root.querySelectorAll('.k4').forEach(function(g){g.classList.toggle('dis',!x.br)});
+ document.getElementById('cc-name').textContent=x.n;document.getElementById('cc-inc').textContent=x.inc;
+ document.getElementById('cc-lcd-s').textContent=x.d;document.getElementById('cc-lcd-r').textContent=x.br?(st.b+' BED · '+st.a+' BATH'):'KITCHEN';
+ document.getElementById('cc-note').textContent=x.br?'Starting price for the home size you picked, + tax. Extras like inside cabinets can be added when you book. A deposit is required to hold your date.':'Starting price based on a standard kitchen in a 1 bedroom, 1 bathroom apartment, + tax. A deposit is required to hold your date.';
+ var tip=document.getElementById('cc-tip');
+ if(st.s==='deep'||st.s==='basic'){tip.hidden=false;tip.innerHTML='<b>Want it every month?</b> Our monthly cleaning service starts at $169 + tax per cleaning (1 bedroom, 1 bathroom). <a href="'+REL+'recurring-cleaning/">See monthly plans</a>';}else tip.hidden=true;
+ root.querySelectorAll('.keys').forEach(function(g){var k=g.getAttribute('data-k');g.querySelectorAll('.key').forEach(function(b){var on=String(st[k])===b.getAttribute('data-v');b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')})});
+ root._price=price;roll(price)}
+root.querySelectorAll('.keys').forEach(function(g){var k=g.getAttribute('data-k');g.addEventListener('click',function(e){var b=e.target.closest('.key');if(!b)return;st[k]=k==='s'?b.getAttribute('data-v'):+b.getAttribute('data-v');render();track('calc_change',{service:st.s,bedrooms:st.b,bathrooms:st.a})})});
+document.getElementById('cc-c').addEventListener('click',function(){st={s:DEF,b:1,a:1};render();track('calc_reset')});
+document.getElementById('cc-book').addEventListener('click',function(){track('calc_book',{service:st.s,bedrooms:st.b,bathrooms:st.a,value:root._price,currency:'USD'})});
+render();
+})();
+</script>
+</section>
+
 
 <section class="section"><div class="wrap grid g3" style="gap:48px"><div class="stack"><span class="eyebrow">Pick your clean</span><h2>Three simple packages</h2><p style="color:var(--muted);font-size:17px">Upfront prices, all supplies included, baseboards in every tier. Not happy? Free re-clean within 24 to 48 hours.</p></div><div class="card" style="grid-column:span 2"><div class="stack" style="gap:18px"><small class="price-note">Starting price based on a 1 bedroom, 1 bathroom apartment.</small><div><b style="font-size:18px;color:var(--navy)">Basic · starting at $199 + tax</b><p style="color:var(--muted)">A solid refresh for homes that are kept up regularly: kitchen, bathrooms, dusting and floors, baseboards included.</p></div><div><b style="font-size:18px;color:var(--navy)">Deep Cleaning All-Included · starting at $250 + tax</b> <span class="tag">Most popular</span><p style="color:var(--muted)">Top to bottom, every room:</p><div class="dc-list"><p style="margin:0 0 14px;font-weight:800;color:var(--navy)">Your Deep Cleaning checklist</p><div class="grid g3" style="gap:22px 28px"><div class="stack" style="gap:10px"><b style="color:var(--navy);font-size:16px">&#127859; Kitchen</b><div class="check">Countertops &amp; backsplash sanitized</div><div class="check">Sink &amp; faucet scrubbed</div><div class="check">Stovetop &amp; burner degreasing</div><div class="check">Range hood detail</div><div class="check">Microwave inside &amp; out</div><div class="check">Fridge, oven &amp; dishwasher exteriors detailed</div><div class="check">Cabinet exteriors &amp; table wipe-down</div><div class="check">Trash out, sweep &amp; mop floors</div></div><div class="stack" style="gap:10px"><b style="color:var(--navy);font-size:16px">&#128703; Bathrooms</b><div class="check">Toilet inside, outside &amp; base</div><div class="check">Deep bathtub &amp; shower scrub</div><div class="check">Limescale &amp; buildup removed</div><div class="check">Glass doors &amp; tile grout</div><div class="check">Sink, counters, faucets &amp; fixtures</div><div class="check">Mirrors &amp; reachable surfaces</div><div class="check">Exhaust fan</div><div class="check">Trash out, sweep &amp; mop floors</div></div><div class="stack" style="gap:10px"><b style="color:var(--navy);font-size:16px">&#128715; Bedrooms &amp; living areas</b><div class="check">Dust furniture, shelves &amp; nightstands</div><div class="check">Make beds with your linens &amp; light tidying</div><div class="check">Mirrors, glass &amp; electronics dusting</div><div class="check">Straighten cushions &amp; blankets</div><div class="check">Interior windows &amp; window sills</div><div class="check">Ceiling fans, light fixtures &amp; vents</div><div class="check">Blinds dusted</div><div class="check">Detailed baseboards &amp; door frames</div><div class="check">Door handles &amp; light switches</div><div class="check">Under furniture &amp; behind appliances</div><div class="check">Vacuum rugs, sweep &amp; mop floors</div><div class="check">Trash out</div></div></div><p style="margin:16px 0 0;font-size:14px;color:var(--muted)">Not included: walls, inside the fridge and oven, inside cabinets. Extras on any plan: inside cabinets, organizing service. Eco-friendly supplies on request.</p></div></div></div><div><b style="font-size:18px;color:var(--navy)">Premium Steam Clean · starting at $325 + tax</b><p style="color:var(--muted)">Everything in Deep Cleaning All-Included, plus steam cleaning for the oven, stovetop and fridge.</p></div></div></div></div></section>
 
