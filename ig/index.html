@@ -25,75 +25,111 @@
 <link rel="icon" href="../logo-transparent.png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#293462;--cyan:#29a9e0;--blue:#2352c8;--pale:#e6f4fb;--muted:#5a6480;--border:#d4e9f7}
+:root{--navy:#293462;--cyan:#29a9e0;--blue:#2352c8;--pale:#e6f4fb;--gold:#f0a500;--muted:#5a6480;--border:#d4e9f7}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:#f5fafd;color:#1a1a2e}
+body{font-family:'DM Sans',sans-serif;background:linear-gradient(180deg,#eaf6fd 0%,#f7fbfe 40%,#fff8e8 100%);color:#1a1a2e}
 a{color:inherit}
-.top{background:linear-gradient(150deg,var(--navy) 0%,#1a3a8c 60%,#1a6aaa 100%);color:#fff;text-align:center;padding:28px 20px 34px;border-radius:0 0 28px 28px}
+.top{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 10%,rgba(41,169,224,.55),transparent 45%),radial-gradient(circle at 10% 90%,rgba(240,165,0,.35),transparent 40%),linear-gradient(150deg,#1d2550 0%,var(--navy) 35%,var(--blue) 75%,var(--cyan) 100%);color:#fff;text-align:center;padding:26px 20px 64px;border-radius:0 0 36px 36px}
+.top:before{content:"";position:absolute;inset:0;opacity:.08;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.2px);background-size:22px 22px}
+.top>*{position:relative}
+.bubbles span{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
 .top img.logo{height:84px;width:auto}
-.hi{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:30px;padding:6px 14px;font:700 11px Montserrat,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
-h1{font:900 clamp(26px,7vw,38px)/1.1 Montserrat,sans-serif;margin:16px auto 10px;max-width:560px;letter-spacing:-.5px}
-h1 span{color:var(--cyan)}
-.top p{color:rgba(255,255,255,.85);font-size:15px;line-height:1.6;max-width:460px;margin:0 auto}
-.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.9)}
+.handle{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fff;color:var(--navy);border-radius:30px;padding:7px 16px 7px 8px;font:800 13px Montserrat,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);text-decoration:none}
+.handle i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--cyan));display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px}
+h1{font:900 clamp(28px,8vw,40px)/1.08 Montserrat,sans-serif;margin:18px auto 12px;max-width:560px;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,#7fd6ff,#ffd36b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{color:rgba(255,255,255,.9);font-size:15.5px;line-height:1.6;max-width:440px;margin:0 auto}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.trust span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:6px 12px;font:700 12px Montserrat,sans-serif}
 .wrap{max-width:560px;margin:0 auto;padding:0 18px}
-.links{display:grid;gap:12px;margin-top:-18px}
-.lk{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:800 16px Montserrat,sans-serif;padding:18px;border-radius:14px;background:#fff;color:var(--navy);border:1.5px solid var(--border);box-shadow:0 4px 18px rgba(41,52,98,.08)}
-.lk.main{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:0;font-size:18px;padding:20px;box-shadow:0 8px 24px rgba(41,169,224,.35)}
+.links{position:relative;z-index:2;display:grid;gap:12px;margin-top:-38px}
+.lk{display:flex;align-items:center;gap:14px;text-decoration:none;font:800 16px Montserrat,sans-serif;padding:14px 16px;border-radius:18px;background:#fff;color:var(--navy);box-shadow:0 6px 22px rgba(41,52,98,.10);border:1px solid rgba(41,169,224,.15)}
+.lk .ic{flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff}
+.lk small{display:block;font:500 12.5px 'DM Sans',sans-serif;color:var(--muted);margin-top:2px}
+.lk:after{content:"›";margin-left:auto;font-size:26px;color:var(--cyan);line-height:1}
+.lk.main{background:linear-gradient(135deg,var(--gold) 0%,#ffbf3c 100%);color:var(--navy);border:0;font-size:18px;padding:18px 16px;box-shadow:0 10px 26px rgba(240,165,0,.38)}
+.lk.main .ic{background:var(--navy)}
+.lk.main small{color:#3d3a2a}.lk.main:after{color:var(--navy)}
+.g1{background:linear-gradient(135deg,var(--blue),var(--cyan))}.g2{background:linear-gradient(135deg,#1a9e6f,#36c98e)}.g3{background:linear-gradient(135deg,var(--navy),var(--blue))}.g4{background:linear-gradient(135deg,var(--gold),#ff8a3d)}.g5{background:linear-gradient(135deg,var(--cyan),#6ad0f5)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.offer{margin-top:16px;background:var(--pale);border:1.5px dashed var(--cyan);border-radius:14px;padding:16px;text-align:center;font-size:14.5px;line-height:1.55;color:var(--navy)}
-.offer b{font-family:Montserrat,sans-serif}
-h2{font:900 22px Montserrat,sans-serif;color:var(--navy);margin:34px 0 14px;text-align:center}
-.svcs{display:grid;gap:10px}
-.svc{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
-.svc b{display:block;font:800 15px Montserrat,sans-serif;color:var(--navy)}
-.svc span{font-size:13px;color:var(--muted)}
-.svc em{font-style:normal;text-align:right;font-size:11px;color:var(--muted);white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end}
-.svc em strong{font:900 22px Montserrat,sans-serif;color:var(--blue)}
-.fine{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.grid img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
+.row2 .lk{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 10px}.row2 .lk:after{display:none}
+.offer{margin-top:18px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:20px;padding:20px 18px 20px 82px;font-size:14.5px;line-height:1.5}
+.offer:before{content:"✓";position:absolute;left:18px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy);font:900 26px/48px Montserrat,sans-serif;text-align:center}
+.offer b{font:800 16px Montserrat,sans-serif;display:block;margin-bottom:2px}
+h2{font:900 23px Montserrat,sans-serif;color:var(--navy);margin:38px 0 6px;text-align:center}
+.sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:16px}
+.eyeb{display:block;text-align:center;font:800 11px Montserrat,sans-serif;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-top:38px}
+.eyeb+h2{margin-top:6px}
+.svcs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{position:relative;display:flex;flex-direction:column;text-decoration:none;border-radius:18px;padding:16px 14px;color:#fff;min-height:150px;box-shadow:0 6px 18px rgba(41,52,98,.14)}
+.svc .em{font-size:24px}
+.svc b{font:800 14.5px/1.2 Montserrat,sans-serif;margin:8px 0 4px}
+.svc span{font-size:12px;opacity:.9;line-height:1.35}
+.svc em{font-style:normal;margin-top:auto;padding-top:10px;font-size:11px;opacity:.95}
+.svc em strong{font:900 22px Montserrat,sans-serif}
+.svc.pop:before{content:"MOST POPULAR";position:absolute;top:-9px;right:10px;background:var(--gold);color:var(--navy);font:900 9px Montserrat,sans-serif;letter-spacing:1px;padding:4px 8px;border-radius:20px}
+.c1{background:linear-gradient(150deg,var(--blue),var(--cyan))}.c2{background:linear-gradient(150deg,var(--navy),#3b4f9e)}.c3{background:linear-gradient(150deg,#1d8fc4,#5ccaf2)}.c4{background:linear-gradient(150deg,#2b3a8a,var(--blue))}.c5{background:linear-gradient(150deg,#d98f00,#ffb733)}.c6{background:linear-gradient(150deg,#1a9e6f,#36c98e)}
+.fine{font-size:12px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;padding:8px;border-radius:20px;box-shadow:0 6px 22px rgba(41,52,98,.10)}
+.ba div{position:relative}
+.ba img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}
+.ba b{position:absolute;top:8px;left:8px;font:900 11px Montserrat,sans-serif;letter-spacing:1px;padding:5px 10px;border-radius:20px}
+.ba .bf{background:#fff;color:var(--navy)}.ba .af{background:var(--gold);color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.grid img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block}
 .why{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.why div{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.why div{background:#fff;border-radius:18px;padding:16px 14px;font-size:13.5px;color:var(--muted);line-height:1.45;box-shadow:0 4px 16px rgba(41,52,98,.08);border-top:4px solid var(--cyan)}
+.why div:nth-child(2){border-color:var(--gold)}.why div:nth-child(3){border-color:var(--blue)}.why div:nth-child(4){border-color:#36c98e}
+.why .em{font-size:22px;display:block;margin-bottom:6px}
 .why b{display:block;font:800 14px Montserrat,sans-serif;color:var(--navy);margin-bottom:3px}
+.team{margin-top:18px;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(41,52,98,.15)}
+.team img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover}
+.team div{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(29,37,80,.92));color:#fff;font:800 16px Montserrat,sans-serif}
+.team small{display:block;font:500 13px 'DM Sans',sans-serif;opacity:.9}
+.follow{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 0;max-width:340px;text-decoration:none;font:800 15px Montserrat,sans-serif;color:#fff;padding:15px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--blue),var(--cyan));box-shadow:0 8px 22px rgba(35,82,200,.3)}
 .foot{text-align:center;padding:30px 18px 110px;font-size:12.5px;color:var(--muted);line-height:1.8}
 .foot a{color:var(--blue);font-weight:700;text-decoration:none}
-.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:flex;gap:10px;z-index:50}
-.sticky a{flex:1;text-align:center;text-decoration:none;font:800 15px Montserrat,sans-serif;padding:14px;border-radius:12px}
-.sticky .b{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;flex:2}
-.sticky .t{border:1.5px solid var(--navy);color:var(--navy)}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:flex;gap:10px;z-index:50}
+.sticky a{flex:1;text-align:center;text-decoration:none;font:800 15px Montserrat,sans-serif;padding:14px;border-radius:14px}
+.sticky .b{background:linear-gradient(135deg,var(--gold),#ffbf3c);color:var(--navy);flex:2;box-shadow:0 6px 16px rgba(240,165,0,.35)}
+.sticky .t{background:var(--navy);color:#fff}
 #cc-calc{background:transparent!important}
 </style>
 </head>
 <body>
 <header class="top">
+<div class="bubbles"><span style="width:120px;height:120px;top:-40px;left:-40px"></span><span style="width:70px;height:70px;top:60px;right:-20px"></span><span style="width:40px;height:40px;bottom:40px;left:30px"></span></div>
 <img class="logo" src="../assets/img/logo-white.png" alt="Clean Cleaners NYC" width="200" height="84">
-<div class="hi">Welcome from Instagram</div>
-<h1>Your home, <span>5-star clean.</span> Booked in 60 seconds.</h1>
+<div><a class="handle" href="https://www.instagram.com/cleancleanersnyc/"><i>✦</i>@cleancleanersnyc</a></div>
+<h1>Your home, <span>5-star clean.</span><br>Booked in 60 seconds.</h1>
 <p>Trusted house cleaners in all 5 NYC boroughs. See your price instantly, pick a time, done.</p>
 <div class="trust"><span>✓ BBB Accredited</span><span>✓ Fully insured</span><span>✓ We bring all supplies</span></div>
 </header>
 <main class="wrap">
 <div class="links">
-<a class="lk main" href="../book.html">Book my cleaning</a>
-<a class="lk" href="#cc-calc">See my price in 10 seconds</a>
-<div class="row2"><a class="lk" href="sms:+19297605230">Text us</a><a class="lk" href="tel:+19297605230">Call us</a></div>
-<a class="lk" href="../reviews/">Read our reviews</a>
-<a class="lk" href="../refer-a-friend/">Refer a friend, get rewarded</a>
+<a class="lk main" href="../book.html"><span class="ic">🗓️</span><span>Book my cleaning<small>Pick a date in 60 seconds</small></span></a>
+<a class="lk" href="#cc-calc"><span class="ic g1">💲</span><span>See my price<small>Instant, no email needed</small></span></a>
+<div class="row2"><a class="lk" href="sms:+19297605230"><span class="ic g2">💬</span>Text us</a><a class="lk" href="tel:+19297605230"><span class="ic g3">📞</span>Call us</a></div>
+<a class="lk" href="../reviews/"><span class="ic g4">⭐</span><span>Read our reviews<small>What NYC clients say</small></span></a>
+<a class="lk" href="../refer-a-friend/"><span class="ic g5">🎁</span><span>Refer a friend<small>Share the clean, get rewarded</small></span></a>
 </div>
-<div class="offer"><b>Not happy? We come back free.</b><br>Tell us within 24 hours and we re-clean within 24 to 48 hours.</div>
-<h2>Our cleanings</h2>
-<div class="svcs"><a class="svc" href="../deep-cleaning/"><div><b>Deep Cleaning All-Included</b><span>Most popular. Top to bottom, baseboards included.</span></div><em>from<strong>$250</strong>+ tax</em></a><a class="svc" href="../move-out-cleaning/"><div><b>Move In / Move Out</b><span>Inside cabinets, fridge and oven included.</span></div><em>from<strong>$289</strong>+ tax</em></a><a class="svc" href="../apartment-cleaning/"><div><b>Basic Cleaning</b><span>A fresh, regular clean for kept-up homes.</span></div><em>from<strong>$199</strong>+ tax</em></a><a class="svc" href="../steam-cleaning/"><div><b>Premium Steam Clean</b><span>Steam on grout, tile, stove and floors.</span></div><em>from<strong>$325</strong>+ tax</em></a><a class="svc" href="../kitchen-steam-cleaning/"><div><b>Kitchen Steam Cleaning</b><span>Degreased, steamed, inside appliances.</span></div><em>from<strong>$189</strong>+ tax</em></a><a class="svc" href="../recurring-cleaning/"><div><b>Monthly Plan</b><span>Keep it spotless every month.</span></div><em>from<strong>$169</strong>+ tax</em></a></div>
+<div class="offer"><b>Not happy? We come back free.</b>Tell us within 24 hours and we re-clean within 24 to 48 hours.</div>
+<span class="eyeb">Pick your clean</span><h2>Our cleanings</h2>
+<div class="svcs"><a class="svc c1 pop" href="../deep-cleaning/"><span class="em">✨</span><b>Deep Cleaning All-Included</b><span>Top to bottom, baseboards included.</span><em>from <strong>$250</strong> + tax</em></a><a class="svc c2" href="../move-out-cleaning/"><span class="em">📦</span><b>Move In / Move Out</b><span>Inside cabinets, fridge and oven.</span><em>from <strong>$289</strong> + tax</em></a><a class="svc c3" href="../apartment-cleaning/"><span class="em">🧽</span><b>Basic Cleaning</b><span>A fresh clean for kept-up homes.</span><em>from <strong>$199</strong> + tax</em></a><a class="svc c4" href="../steam-cleaning/"><span class="em">♨️</span><b>Premium Steam Clean</b><span>Steam on grout, tile, stove, floors.</span><em>from <strong>$325</strong> + tax</em></a><a class="svc c5" href="../kitchen-steam-cleaning/"><span class="em">🍳</span><b>Kitchen Steam</b><span>Degreased and steamed, inside appliances.</span><em>from <strong>$189</strong> + tax</em></a><a class="svc c6" href="../recurring-cleaning/"><span class="em">📅</span><b>Monthly Plan</b><span>Spotless every month.</span><em>from <strong>$169</strong> + tax</em></a></div>
 <p class="fine">Starting prices + tax, based on 1 bedroom, 1 bathroom. Price adjusts by bedrooms and bathrooms. Deposit required.</p>
-<h2>Real jobs, real results</h2>
+<span class="eyeb">Before and after</span><h2>Real jobs, real results</h2>
+<p class="sub">Photos from our team's actual jobs in NYC.</p>
+<div class="ba"><div><img src="../assets/img/fridge-before.webp" alt="Fridge before cleaning" loading="lazy" width="600" height="800"><b class="bf">BEFORE</b></div><div><img src="../assets/img/fridge-after.webp" alt="Fridge after cleaning" loading="lazy" width="600" height="800"><b class="af">AFTER</b></div></div>
 <div class="grid"><img src="../assets/img/job-kitchen-1.webp" alt="Clean Cleaners NYC job photo" loading="lazy" width="400" height="400"><img src="../assets/img/job-bath-1.webp" alt="Clean Cleaners NYC job photo" loading="lazy" width="400" height="400"><img src="../assets/img/job-tub-1.webp" alt="Clean Cleaners NYC job photo" loading="lazy" width="400" height="400"><img src="../assets/img/job-kitchen-2.webp" alt="Clean Cleaners NYC job photo" loading="lazy" width="400" height="400"><img src="../assets/img/oven-clean-inside.webp" alt="Clean Cleaners NYC job photo" loading="lazy" width="400" height="400"><img src="../assets/img/steam-window-track.webp" alt="Clean Cleaners NYC job photo" loading="lazy" width="400" height="400"></div>
-<h2>Why New Yorkers book us</h2>
+<span class="eyeb">Why us</span><h2>Why New Yorkers book us</h2>
 <div class="why">
-<div><b>Baseboards included</b>In every cleaning, every tier.</div>
-<div><b>No hidden fees</b>See the exact price before you book.</div>
-<div><b>Insured team</b>General Liability and Workers' Comp. COI on request.</div>
-<div><b>Pet friendly</b>We clean around pets every day.</div>
+<div><span class="em">🧹</span><b>Baseboards included</b>In every cleaning, every tier.</div>
+<div><span class="em">💯</span><b>No hidden fees</b>See the exact price before you book.</div>
+<div><span class="em">🛡️</span><b>Insured team</b>General Liability and Workers' Comp. COI on request.</div>
+<div><span class="em">🐾</span><b>Pet friendly</b>We clean around pets every day.</div>
 </div>
+<div class="team"><img src="../assets/img/team.webp" alt="The Clean Cleaners NYC team" loading="lazy" width="1200" height="750"><div>Meet the team<small>Serving Manhattan, Brooklyn, Queens, the Bronx and Staten Island</small></div></div>
+<a class="follow" href="https://www.instagram.com/cleancleanersnyc/">Follow @cleancleanersnyc</a>
 </main>
 <section class="section white" id="cc-calc" data-default="deep" style="padding:64px 0"><div class="wrap">
 <style>
