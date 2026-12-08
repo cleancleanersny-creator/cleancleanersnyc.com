@@ -79,5 +79,9 @@
 <div class="mbar"><a class="btn btn-primary" href="https://widget.zenbooker.com/book/cleancleanersnycllc">Book Now</a><a class="btn btn-ghost" href="tel:+19297605230">Call</a></div>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/convert.js"></script>
+<script>
+/* CCNYC conversion tracking: Book, Call, WhatsApp, Text, Email clicks */
+(function(){document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var ev=null;if(/zenbooker/i.test(h)||/(^|\/)book(\.html)?([?#]|$)/i.test(h))ev='book_click';else if(/^tel:/i.test(h))ev='call_click';else if(/wa\.me|whatsapp/i.test(h))ev='whatsapp_click';else if(/^sms:/i.test(h))ev='text_click';else if(/^mailto:/i.test(h))ev='email_click';if(!ev)return;try{gtag('event',ev,{link_url:a.href,link_text:(a.innerText||'').trim().slice(0,80),page_path:location.pathname});}catch(x){}},true);})();
+</script>
 </body>
 </html>
