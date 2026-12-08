@@ -529,5 +529,9 @@ footer{background:var(--navy);color:rgba(255,255,255,0.65);padding:56px 0 28px;}
 window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20);});
 function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
 </script>
+<script>
+/* CCNYC conversion tracking: Book, Call, WhatsApp, Text, Email clicks */
+(function(){document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var ev=null;if(/zenbooker/i.test(h)||/(^|\/)book(\.html)?([?#]|$)/i.test(h))ev='book_click';else if(/^tel:/i.test(h))ev='call_click';else if(/wa\.me|whatsapp/i.test(h))ev='whatsapp_click';else if(/^sms:/i.test(h))ev='text_click';else if(/^mailto:/i.test(h))ev='email_click';if(!ev)return;try{gtag('event',ev,{link_url:a.href,link_text:(a.innerText||'').trim().slice(0,80),page_path:location.pathname});}catch(x){}},true);})();
+</script>
 </body>
 </html>
