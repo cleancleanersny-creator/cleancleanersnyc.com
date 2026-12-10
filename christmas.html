@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Letter from Santa | Clean Cleaners NYC</title>
+<meta name="description" content="Santa left you 15% off a Deep Cleaning from Clean Cleaners NYC. Book right here by Sunday, Dec 20. Code CHRISTMAS15 applies automatically.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141A3C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#141A3C; --band:#3B4A86; --navy:#2A3461; --sky:#2DA8DD;
+    --parch:#FBF1DA; --parch2:#F8EDD2; --edge:#D9C494; --red:#B3202A; --redd:#7E1219;
+    --gold:#F5B82E; --ink:#2A3461; --muted:#6C7799;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--night);color:var(--ink);font-family:'Montserrat',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;border:0}
+  a{color:inherit}
+  .stripe{display:flex;height:8px}.stripe i{flex:1;background:var(--navy)}.stripe i+i{background:var(--sky)}
+
+  .top{background:#fff;padding:14px 20px;text-align:center}
+  .top img{display:block;margin:0 auto;width:150px}
+
+  .hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:54px 20px 70px;
+    background:radial-gradient(ellipse at 50% 0%,#33428A 0%,#1B2250 38%,#141A3C 75%)}
+  .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .snow b{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);
+    animation:fall var(--d) linear var(--l) infinite}
+  @keyframes fall{to{transform:translate3d(var(--x),110vh,0)}}
+  .star{position:absolute;color:var(--gold);font-size:var(--s);line-height:1;animation:tw 3.2s ease-in-out var(--l) infinite;opacity:.9}
+  @keyframes tw{50%{opacity:.25;transform:scale(.8)}}
+  .hero-in{position:relative;max-width:760px;margin:0 auto}
+  .eyebrow{font-weight:800;font-size:12px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin:0 0 22px}
+  h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(58px,13vw,112px);line-height:1.02;margin:0 0 10px;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+  .sub{font-size:clamp(16px,2.6vw,20px);font-weight:600;color:#DCE3FA;margin:0 auto 28px;max-width:560px;line-height:1.5}
+  .sub b{color:#fff}
+
+  .ticket{position:relative;background:#FFFDF7;color:var(--ink);max-width:520px;margin:0 auto 26px;padding:26px 22px 24px;border-radius:20px;
+    border:2.5px dashed var(--red);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#1B2250;transform:translateY(-50%)}
+  .ticket:before{left:-15px}.ticket:after{right:-15px}
+  .gift{font-weight:800;font-size:11px;letter-spacing:.28em;color:var(--sky);margin:0 0 2px}
+  .off{font-weight:900;font-size:clamp(54px,12vw,84px);line-height:1;color:var(--red);margin:0;letter-spacing:-.01em}
+  .any{font-weight:800;font-size:20px;margin:4px 0 8px}
+  .price{font-weight:700;font-size:15px;color:var(--muted)}
+  .price s{margin-right:8px}.price strong{font-size:28px;color:var(--ink);font-weight:900;margin-right:4px}
+  .code{display:inline-block;margin:14px 0 8px;background:var(--navy);color:#fff;border-radius:12px;padding:11px 24px;font-weight:900;letter-spacing:.14em;font-size:20px}
+  .code small{font-size:10px;letter-spacing:.2em;color:#AEB9E6;margin-right:10px;font-weight:800}
+  .auto{font-size:13px;font-weight:600;color:var(--muted);margin:0}
+
+  .count{display:flex;justify-content:center;gap:10px;margin:0 auto 6px}
+  .count div{background:rgba(255,255,255,.1);border:1px solid rgba(245,184,46,.45);border-radius:12px;min-width:72px;padding:10px 6px}
+  .count strong{display:block;font-size:28px;font-weight:900;color:#fff;line-height:1}
+  .count span{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--gold);text-transform:uppercase}
+  .count-note{font-size:13px;font-weight:700;color:#DCE3FA;margin:10px 0 26px}
+  .count-note b{color:var(--gold)}
+  .cta{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:17px 34px;border-radius:999px;
+    box-shadow:0 10px 26px rgba(179,32,42,.45);transition:transform .15s}
+  .cta:hover{transform:translateY(-2px)}
+
+  .band{background:var(--band);padding:30px 16px 56px}
+  .paper{position:relative;max-width:700px;margin:0 auto;background:var(--parch);border:1.5px solid var(--edge);border-radius:6px;padding:40px 36px 34px;
+    box-shadow:0 14px 40px rgba(10,14,40,.4)}
+  .paper .label{text-align:center;font-weight:800;font-size:10px;letter-spacing:.24em;color:#8A7A52;margin:0 0 18px}
+  .paper p.dear{font-family:'Caveat','Segoe Script',cursive;font-weight:700;font-size:42px;line-height:1.1;margin:0 0 12px;color:var(--navy)}
+  .paper p{font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;margin:0 0 14px;color:#33385A}
+  .sign{display:block;width:210px;margin:6px 0 2px}
+  .ps{font-size:15px;color:#6C6A58}
+
+  h2{font-weight:900;font-size:clamp(26px,5vw,34px);margin:0 0 6px;color:var(--navy);text-align:center;letter-spacing:-.01em}
+  .lead{text-align:center;color:var(--muted);font-weight:600;font-size:15px;margin:0 auto 22px;max-width:520px;line-height:1.55}
+  .lead b{color:var(--red)}
+
+  .book{padding:56px 16px 44px;background:linear-gradient(#141A3C,#2A3461 45%,#3B4A86)}
+  .book h2,.book .lead{color:#fff}.book .lead{color:#DCE3FA}.book .lead b{color:var(--gold)}
+  .frame{max-width:760px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);border:3px solid var(--gold)}
+  .frame .bar{background:var(--red);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;text-align:center;padding:10px 12px}
+  .frame .bar span{background:#fff;color:var(--red);border-radius:6px;padding:2px 8px;margin-left:6px;letter-spacing:.12em}
+  iframe{display:block;width:100%;height:780px;border:0;background:#fff}
+  .alt{text-align:center;color:#C9D2F2;font-size:14px;font-weight:600;padding:18px 12px 0;line-height:1.7}
+  .alt a{color:#fff;font-weight:800;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+
+  .info{background:#141A3C;padding:44px 16px 10px}
+  .cards{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--parch);border:1.5px solid var(--edge);border-radius:14px;padding:22px 20px}
+  .card h3{margin:0 0 10px;font-size:15px;font-weight:900;color:var(--navy);letter-spacing:.02em}
+  .card h3:before{content:"\2605";color:var(--gold);margin-right:8px}
+  .card ul{margin:0;padding:0;list-style:none}
+  .card li{font-size:14px;line-height:1.5;font-weight:600;color:#3D4468;padding:5px 0 5px 22px;position:relative}
+  .card li:before{content:"";position:absolute;left:0;top:11px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+
+  .trust{background:#fff;margin-top:40px;padding:34px 16px 30px;text-align:center}
+  .trust img.bbb{width:240px;display:block;margin:0 auto 22px}
+  .trust hr{border:0;border-top:1px solid #E3E8F2;max-width:560px;margin:0 auto}
+  .trust .cov{font-weight:800;font-size:10px;letter-spacing:.24em;color:#7A85A3;margin:20px 0 14px}
+  .ins{display:flex;align-items:center;justify-content:center;gap:0}
+  .ins img{display:block}.ins .f{width:140px;padding:0 20px}.ins .a{width:120px;padding:0 20px;border-left:1px solid #E3E8F2}
+  .trust small{display:block;margin-top:12px;color:#7A85A3;font-weight:600;font-size:12px}
+  .dbl{display:flex;height:8px}.dbl i{flex:1;background:var(--sky)}.dbl i+i{background:var(--navy)}
+
+  footer{background:#E9EEF8;text-align:center;padding:24px 20px 40px;color:#7A85A3;font-size:12px;line-height:1.7;font-weight:500}
+  footer .fine{max-width:700px;margin:0 auto 14px}
+  footer a{color:var(--sky);font-weight:700;text-decoration:none}
+
+  @media(max-width:720px){
+    .cards{grid-template-columns:1fr}
+    .paper{padding:30px 22px 26px}
+    .paper p{font-size:17px}
+    iframe{height:860px}
+    .count div{min-width:64px}
+    .ticket:before,.ticket:after{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.snow b,.star{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="stripe"><i></i><i></i></div>
+<header class="top"><img src="assets/img/logo.png" alt="Clean Cleaners NYC" width="150"></header>
+
+<section class="hero">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="hero-in">
+    <p class="eyebrow">Special delivery from the North Pole</p>
+    <h1>A Letter from Santa</h1>
+    <p class="sub">Santa left you <b>15% off a Deep Cleaning</b>. Book right here, right now, and your gift is applied automatically.</p>
+
+    <div class="ticket">
+      <p class="gift">MY GIFT TO YOU</p>
+      <p class="off">15% OFF</p>
+      <p class="any">any Deep Cleaning</p>
+      <p class="price"><s>$250</s><strong>$212.50</strong>+ tax</p>
+      <div class="code"><small>CODE</small>CHRISTMAS15</div>
+      <p class="auto">Already applied in the booking form below</p>
+    </div>
+
+    <div class="count" id="count" aria-live="off">
+      <div><strong id="cd-d">00</strong><span>Days</span></div>
+      <div><strong id="cd-h">00</strong><span>Hours</span></div>
+      <div><strong id="cd-m">00</strong><span>Min</span></div>
+      <div><strong id="cd-s">00</strong><span>Sec</span></div>
+    </div>
+    <p class="count-note" id="count-note">Book by <b>Sunday, Dec 20</b> to keep your gift</p>
+    <a class="cta" href="#book">Book My Deep Cleaning &darr;</a>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <h2>Book Your Deep Cleaning</h2>
+  <p class="lead">Enter your ZIP code, pick your date and you are done. Your code <b>CHRISTMAS15</b> is already applied.</p>
+  <div class="frame">
+    <div class="bar">SANTA'S GIFT APPLIED <span>CHRISTMAS15</span></div>
+    <iframe id="zb" title="Book a Clean Cleaners NYC Deep Cleaning"
+      src="https://widget.zenbooker.com/book/cleancleanersnycllc?coupon_code=CHRISTMAS15&amp;utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=christmas-santa-2026"
+      loading="lazy" allow="payment"></iframe>
+  </div>
+  <p class="alt">Form not loading? <a id="newtab" href="https://widget.zenbooker.com/book/cleancleanersnycllc?coupon_code=CHRISTMAS15&amp;utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=christmas-santa-2026" target="_blank" rel="noopener">Open it in a new tab</a><br>
+  or call / text us at <a href="tel:+19297605230">(929) 760-5230</a></p>
+</section>
+
+<section class="band">
+  <div class="paper">
+    <p class="label">NORTH POLE WORKSHOP &nbsp;&middot;&nbsp; DECEMBER 2026</p>
+    <p class="dear">Dear Neighbor,</p>
+    <p>Ho ho hello from the North Pole! Mrs. Claus and I were reading through this year's Nice List, and your name came up with a big gold star next to it.</p>
+    <p>Between the cookies, the carolers and all that wrapping paper, homes get a little extra sparkly in the wrong places this time of year. The elves can only do so much, so I asked my friends at Clean Cleaners NYC to look after you.</p>
+    <p>Their insured crew brings every supply, and if anything gets missed they come back for a free re-clean. All you have to do is leave out the cookies.</p>
+    <p><i>Merry Christmas, and a very clean New Year!</i></p>
+    <img class="sign" src="https://img.mailinblue.com/10921080/images/content_library/original/6b1ac412007b73fd322957aa.png" alt="Santa Claus" width="210">
+    <p class="ps"><b>P.S.</b> Rudolph says to book early. December fills up faster than the sleigh.</p>
+  </div>
+</section>
+
+<section class="info">
+  <div class="cards">
+    <div class="card"><h3>What is included</h3><ul>
+      <li>Baseboards and all supplies</li>
+      <li>Interior windows</li>
+      <li>Kitchen and bathrooms, top to bottom</li>
+      <li>Floors, dusting and detail work</li>
+    </ul></div>
+    <div class="card"><h3>Optional extras</h3><ul>
+      <li>Inside cabinets</li>
+      <li>Walls</li>
+      <li>Inside fridge and oven</li>
+      <li>Steam cleaning add-on</li>
+    </ul></div>
+    <div class="card"><h3>Our promise</h3><ul>
+      <li>Fully insured crew</li>
+      <li>Free re-clean if anything is missed</li>
+      <li>No hidden fees</li>
+      <li>All 5 NYC boroughs</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="trust">
+  <img class="bbb" src="https://img.mailinblue.com/10921080/images/content_library/original/6b1ac42c007b73fd322957bd.png" alt="BBB Accredited Business" width="240">
+  <hr>
+  <p class="cov">COVERED BY</p>
+  <div class="ins">
+    <img class="f" src="assets/img/insurer-foxquilt.png" alt="Foxquilt, General Liability insurance">
+    <img class="a" src="assets/img/insurer-adp.png" alt="ADP, Workers' Compensation insurance">
+  </div>
+  <small>General Liability and Workers' Compensation</small>
+</section>
+<div class="dbl"><i></i><i></i></div>
+
+<footer>
+  <p class="fine">Valid for Deep Cleanings booked by Dec 20, 2026. Prices shown use the Deep Clean starting price of $250 for a 1 bedroom, 1 bathroom home; final price depends on home size and is confirmed before you pay. Deep Cleaning includes baseboards, interior windows and all supplies. Inside cabinets, walls, fridge and oven are extras. Cannot be combined with other offers. Plus tax.</p>
+  Clean Cleaners NYC LLC &nbsp;&middot;&nbsp; 2171 68th St, Brooklyn, NY 11204<br>
+  <a href="https://www.cleancleanersnyc.com">cleancleanersnyc.com</a> &nbsp;&middot;&nbsp; <a href="mailto:hello@cleancleanersnyc.com">hello@cleancleanersnyc.com</a>
+</footer>
+
+<script>
+(function(){
+  var s=document.getElementById('snow'),h='';
+  for(var i=0;i<34;i++){
+    var sz=(2+Math.random()*4).toFixed(1);
+    h+='<b style="left:'+(Math.random()*100).toFixed(1)+'%;--s:'+sz+'px;--o:'+(0.35+Math.random()*0.55).toFixed(2)+';--d:'+(9+Math.random()*10).toFixed(1)+'s;--l:-'+(Math.random()*16).toFixed(1)+'s;--x:'+((Math.random()*80-40)).toFixed(0)+'px"></b>';
+  }
+  var stars=[[8,14,18],[90,10,22],[16,62,14],[84,56,16],[50,6,12],[94,80,12],[5,86,12]];
+  stars.forEach(function(a,i){h+='<span class="star" style="left:'+a[0]+'%;top:'+a[1]+'%;--s:'+a[2]+'px;--l:-'+(i*0.7)+'s">&#10022;</span>';});
+  s.innerHTML=h;
+
+  var end=Date.UTC(2026,11,21,5,0,0);
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var d=end-Date.now();
+    if(d<=0){
+      document.getElementById('count').style.display='none';
+      document.getElementById('count-note').innerHTML='This offer has ended. <b>Call or text (929) 760-5230</b> for current deals.';
+      return;
+    }
+    var x=Math.floor(d/1000);
+    document.getElementById('cd-d').textContent=pad(Math.floor(x/86400));
+    document.getElementById('cd-h').textContent=pad(Math.floor(x%86400/3600));
+    document.getElementById('cd-m').textContent=pad(Math.floor(x%3600/60));
+    document.getElementById('cd-s').textContent=pad(x%60);
+  }
+  tick(); setInterval(tick,1000);
+
+  try{
+    var q=new URLSearchParams(location.search),f=document.getElementById('zb'),u=new URL(f.getAttribute('src'));
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){if(q.get(k))u.searchParams.set(k,q.get(k));});
+    var pz=q.get('postal_code'); if(pz) u.searchParams.set('postal_code',pz);
+    f.setAttribute('src',u.toString());
+    document.getElementById('newtab').setAttribute('href',u.toString());
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
