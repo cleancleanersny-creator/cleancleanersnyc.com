@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BFT84P0R5X"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BFT84P0R5X');</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Flip through the Clean Cleaners NYC company book: our services, checklists, starting prices, policies and how to book.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clean Cleaners NYC Company Book">
+<meta property="og:description" content="Our services, checklists, starting prices and how to book. Residential and commercial cleaning in all 5 NYC boroughs.">
+<meta property="og:image" content="https://www.cleancleanersnyc.com/logo-transparent.png">
+<meta property="og:url" content="https://www.cleancleanersnyc.com/company-book/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/logo-transparent.png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Cleaners NYC Company Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, tidy, like a printed company brochure from a premium local service
+   IDEA: a real brochure you flip through, page by page, with a spine and turning leaves
+   PICTURE: the book itself, centered on a calm navy desk, pages turning in 3D
+   COLOUR and TYPE: brand navy #2A3461, brand light blue #2DA8DD, white pages; Poppins headings, Inter body
+   LAYOUT: toolbar on top, book fills the rest, single page on phones */
+:root{color-scheme:light dark;--desk:light-dark(#e9eef6,#141a33);--ink:light-dark(#2A3461,#e8ecf7);--bar:light-dark(#ffffff,#1c2346)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{height:64px;display:flex;align-items:center;gap:12px;padding:0 max(3vw,12px);background:var(--bar);box-shadow:0 1px 0 rgba(42,52,97,.12)}
+.top img{height:40px;width:auto}
+.top h1{font:700 16px/1.2 Poppins,sans-serif;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;align-items:center;gap:6px}
+.ctl button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(42,52,97,.18);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.ctl button:hover{background:rgba(45,168,221,.14)}
+.ctl button:focus-visible{outline:3px solid #2DA8DD;outline-offset:2px}
+.ctl .dl{width:44px;height:44px;border-radius:12px;border:1px solid rgba(42,52,97,.18);color:var(--ink);display:grid;place-items:center}.ctl .bk{height:44px;padding:0 16px;border-radius:12px;background:#2DA8DD;color:#132050;font:700 15px Poppins,sans-serif;display:grid;place-items:center;text-decoration:none;white-space:nowrap}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl svg{width:20px;height:20px}
+.count{font:600 14px Inter,sans-serif;min-width:86px;text-align:center;white-space:nowrap}
+@media(max-width:600px){.top h1{display:none}.top{justify-content:space-between}.count{min-width:64px}.hide-sm{display:none!important}}
+.stage{position:relative;height:calc(100% - 64px);display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:13px;opacity:.7;pointer-events:none}
+.fit{position:relative}
+.book{position:absolute;top:0;left:0;transform-origin:0 0;perspective:3200px;transition:translate .6s ease}
+.slot,.leaf{position:absolute;top:0;width:850px;height:1100px}
+.slot{box-shadow:0 18px 50px rgba(10,20,60,.28)}
+.slot:empty{box-shadow:none}
+.leaf{transform-style:preserve-3d;transform-origin:0 50%;transition:transform .85s cubic-bezier(.45,.05,.3,1);z-index:5;pointer-events:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden}
+.face.back{transform:rotateY(180deg)}
+.shade{position:absolute;inset:0;pointer-events:none}
+.sl .shade{background:linear-gradient(to left,rgba(0,0,0,.16),rgba(0,0,0,0) 7%)}
+.sr .shade,.face .shade{background:linear-gradient(to right,rgba(0,0,0,.16),rgba(0,0,0,0) 7%)}
+.face.back .shade{background:linear-gradient(to left,rgba(0,0,0,.16),rgba(0,0,0,0) 7%)}
+.single .shade{background:none!important}
+#src{display:none}
+</style>
+<header class="top">
+  <img src="/logo-transparent.png" alt="Clean Cleaners NYC">
+  <h1>Clean Cleaners NYC · Company Book</h1>
+  <nav class="ctl" aria-label="Book controls">
+    <button id="first" class="hide-sm" aria-label="First page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 18l-6-6 6-6M7 6v12"/></svg></button>
+    <button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <span class="count" id="count" aria-live="polite">1 / 16</span>
+    <button id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button id="last" class="hide-sm" aria-label="Last page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18l6-6-6-6M17 6v12"/></svg></button>
+    <a href="/book.html" class="bk">Book now</a>
+    <button id="full" class="hide-sm" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+</header>
+<main class="stage" id="stage">
+  <div class="fit" id="fit"><div class="book" id="book">
+    <div class="slot sl" id="L"></div><div class="slot sr" id="R"></div>
+  </div></div>
+  <p class="hint" id="hint">Click a page, swipe or use the arrow keys to turn</p>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-spray" viewBox="0 0 24 24"><path d="M9 8h5v3l2 2v8H7v-8l2-2V8z"/><path d="M9 8V5h5l3 1M19 4l1-1M19 7h2M19 10l1 1"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l7-7"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-steam" viewBox="0 0 24 24"><path d="M8 20c-2-2 2-4 0-6s2-4 0-6M12 20c-2-2 2-4 0-6s2-4 0-6M16 20c-2-2 2-4 0-6s2-4 0-6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></symbol>
+  </defs>
+</svg>
+
+<style>
+.pg{width:850px;height:1100px;position:relative;background:#fff;padding:78px 80px 0;color:#2A3461;font:17px/1.55 Inter,sans-serif;overflow:hidden}
+.pg h2{font:700 44px/1.08 Poppins,sans-serif;margin:6px 0 14px;letter-spacing:-.5px;text-wrap:balance}
+.pg h3{font:700 21px/1.25 Poppins,sans-serif;margin:0 0 6px}
+.pg p{margin:0 0 12px;color:#4b5679}
+.eb{font:700 13px/1 Inter,sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:#1e93c6}
+.lede{font-size:19px;line-height:1.5}
+.foot{position:absolute;left:80px;right:80px;bottom:38px;border-top:1px solid #e2e7f0;padding-top:12px;display:flex;justify-content:space-between;font-size:13px;color:#6b7593}
+.ic{width:26px;height:26px;fill:none;stroke:#2DA8DD;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:#F1F5FB;border-radius:16px;padding:22px 24px}
+.card p{font-size:15.5px;margin:0}
+.card h3{display:flex;align-items:center;gap:10px}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:16px;color:#2f3a63}
+.list li .ic{width:20px;height:20px;margin-top:2px;stroke-width:2.4}
+.colh{font:700 19px Poppins,sans-serif;border-bottom:2px solid #2DA8DD;padding-bottom:6px;margin:0 0 8px}
+.price{display:inline-flex;align-items:baseline;gap:8px;background:#2A3461;color:#fff;border-radius:14px;padding:12px 20px;font:700 30px Poppins,sans-serif;white-space:nowrap}
+.price small{font:500 15px Inter,sans-serif;opacity:.85}
+.note{background:#F1F5FB;border-radius:14px;padding:16px 20px;font-size:15px;color:#4b5679}
+.note b{color:#2A3461}
+.chip{display:inline-block;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 16px;font:600 15px Inter,sans-serif;color:#fff;margin:0 8px 8px 0}
+.navy{background:#2A3461;color:#fff}
+.navy p{color:#d5dcf0}
+.btn{display:inline-block;background:#2DA8DD;color:#132050;border-radius:14px;padding:14px 26px;font:700 20px Poppins,sans-serif}
+</style>
+
+<div id="src">
+
+<!-- 1 COVER -->
+<section class="pg" style="padding:0">
+  <div style="height:470px;display:grid;place-items:center"><img src="/logo-transparent.png" alt="Clean Cleaners NYC logo" style="width:360px"></div>
+  <div style="height:10px;background:#2DA8DD"></div>
+  <div class="navy" style="height:620px;padding:64px 80px">
+    <div class="eb" style="color:#8fd3f2">Company book · 2026 edition</div>
+    <h2 style="font-size:62px;color:#fff;margin:14px 0 18px">A cleaner home,<br>on your schedule.</h2>
+    <p class="lede" style="margin-bottom:34px">Residential and commercial cleaning across all five New York City boroughs. Who we are, what we clean, what it costs and how to book.</p>
+    <div><span class="chip">BBB accredited</span><span class="chip">Fully insured</span><span class="chip">We bring all supplies</span><span class="chip">All 5 boroughs</span></div>
+    <p style="position:absolute;bottom:52px;left:80px;font:700 20px Poppins,sans-serif;color:#2DA8DD;margin:0">CALL US TODAY FOR A CLEANING TOMORROW!</p>
+  </div>
+</section>
+
+<!-- 2 WELCOME -->
+<section class="pg">
+  <div class="eb">Welcome</div>
+  <h2>Hi, we're Clean Cleaners NYC.</h2>
+  <p class="lede">We are a BBB-accredited residential and commercial cleaning company founded in New York City in 2024. We clean apartments, homes, offices and buildings in Manhattan, Brooklyn, Queens, the Bronx and Staten Island.</p>
+  <p class="lede">Our promise is simple: a home that feels reset, a written price before we book, and a team that shows up with everything it needs.</p>
+  <div class="card" style="margin-top:34px;padding:34px 36px">
+    <h3 style="font-size:24px;margin-bottom:12px">A note from our founder</h3>
+    <p style="font-size:17px;margin-bottom:12px">I started Clean Cleaners NYC because New Yorkers work hard and deserve to come home to a place that feels calm and cared for. Every job we take follows the same checklist, the same standard and the same rule: if something is not right, we come back and fix it.</p>
+    <p style="font-size:17px">Thank you for considering us. We would love to take a cleaning off your list.</p>
+    <p style="margin:22px 0 0;font:700 22px Poppins,sans-serif;color:#2A3461">Arturo Martinez</p>
+    <p style="margin:0;font-size:15px">Founder &amp; Operations Manager</p>
+  </div>
+  <div style="display:flex;gap:26px;align-items:center;margin-top:34px">
+    <img src="/assets/img/bbb-seal.webp" alt="BBB Accredited Business seal" style="width:84px">
+    <div><div class="eb" style="margin-bottom:10px">Accredited &amp; insured</div>
+    <div style="display:flex;gap:22px;align-items:center"><img src="/assets/img/insurer-adp.png" alt="ADP" style="height:44px"><img src="/assets/img/insurer-foxquilt.png" alt="Foxquilt" style="height:36px"></div>
+    <p style="font-size:14.5px;margin:10px 0 0">General Liability through Foxquilt, Workers' Comp through ADP.</p></div>
+  </div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 2</span></div>
+</section>
+
+<!-- 3 WHY US -->
+<section class="pg">
+  <div class="eb">Why New Yorkers choose us</div>
+  <h2>Eight reasons it is easy to say yes.</h2>
+  <p class="lede" style="margin-bottom:26px">Cleaning is personal. These are the things our clients tell us matter most.</p>
+  <div class="g2">
+    <div class="card"><h3><svg class="ic"><use href="#i-shield"/></svg>Fully insured</h3><p>General Liability and Workers' Comp. A COI can be sent to your building before we arrive.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-spray"/></svg>We bring all supplies</h3><p>Professional products included in every visit. Nothing to buy, nothing to prepare.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-tag"/></svg>Clear pricing</h3><p>No hidden fees. Your price is in writing before you book, always shown plus tax.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-check"/></svg>Checklist on every job</h3><p>Each service has a written checklist, so you know exactly what is included.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-redo"/></svg>Re-clean guarantee</h3><p>If we missed something, tell us and we come back to fix it within 24 to 48 hours.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-clock"/></svg>Fast scheduling</h3><p>Call us today for a cleaning tomorrow. Short notice is what we do best.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-leaf"/></svg>Eco-friendly on request</h3><p>Prefer greener products for kids, pets or allergies? Just ask when you book.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-pin"/></svg>All five boroughs</h3><p>Manhattan, Brooklyn, Queens, the Bronx and Staten Island, apartments to offices.</p></div>
+  </div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 3</span></div>
+</section>
+
+<!-- 4 TEAM -->
+<section class="pg">
+  <div class="eb">Our cleaners</div>
+  <h2>The people who walk into your home.</h2>
+  <p class="lede">Our cleaners are the heart of the company. They are covered by Workers' Comp, follow our service checklists on every visit and arrive with professional supplies.</p>
+  <div class="navy" style="border-radius:22px;padding:34px 38px;margin:26px 0">
+    <h3 style="color:#fff;font-size:24px;margin-bottom:16px">What you can expect from your team</h3>
+    <ul class="list" style="color:#fff">
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>On time, in your booked arrival window</li>
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>Respect for your space, your things and your instructions</li>
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>The full checklist for your service, room by room</li>
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>Beds made and linens changed the way you ask</li>
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>Notes you leave for the team are passed to them before the visit</li>
+    </ul>
+  </div>
+  <img src="/assets/img/team-in-action.jpg" alt="Clean Cleaners NYC team at work" style="width:100%;height:250px;object-fit:cover;border-radius:22px;display:block">
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 4</span></div>
+</section>
+
+<!-- 5 SERVICES OVERVIEW -->
+<section class="pg">
+  <div class="eb">Our services</div>
+  <h2>Everything your space needs.</h2>
+  <p class="lede" style="margin-bottom:22px">Pick the clean that fits today. Every price starts with a 1 bed / 1 bath apartment.</p>
+  <table style="width:100%;border-collapse:collapse;font-size:16px">
+    <thead><tr style="text-align:left;font:700 12.5px Inter;letter-spacing:1.6px;text-transform:uppercase;color:#6b7593"><th style="padding:10px 12px">Service</th><th style="padding:10px 12px">Best for</th><th style="padding:10px 12px;text-align:right">Starting at</th></tr></thead>
+    <tbody>
+      <tr style="border-top:1px solid #e2e7f0"><td style="padding:15px 12px;font-weight:700">Basic Cleaning</td><td style="padding:15px 12px;color:#4b5679">A regular refresh of a home in good shape</td><td style="padding:15px 12px;text-align:right;font:700 21px Poppins;white-space:nowrap">$199</td></tr>
+      <tr style="border-top:1px solid #e2e7f0;background:#e8f6fd"><td style="padding:15px 12px;font-weight:700">Deep Cleaning All-Included<div style="font-weight:500;font-size:13px;color:#1e7fac">Most popular</div></td><td style="padding:15px 12px;color:#4b5679">A first visit, a seasonal reset or a home that needs extra time</td><td style="padding:15px 12px;text-align:right;font:700 21px Poppins;white-space:nowrap">$250</td></tr>
+      <tr style="border-top:1px solid #e2e7f0"><td style="padding:15px 12px;font-weight:700">Premium Steam Clean</td><td style="padding:15px 12px;color:#4b5679">Deep clean plus steam, inside oven, fridge and microwave</td><td style="padding:15px 12px;text-align:right;font:700 21px Poppins;white-space:nowrap">$325</td></tr>
+      <tr style="border-top:1px solid #e2e7f0"><td style="padding:15px 12px;font-weight:700">Kitchen Steam Cleaning</td><td style="padding:15px 12px;color:#4b5679">Kitchen only, inside fridge and oven included</td><td style="padding:15px 12px;text-align:right;font:700 21px Poppins;white-space:nowrap">$189</td></tr>
+      <tr style="border-top:1px solid #e2e7f0"><td style="padding:15px 12px;font-weight:700">Move-In / Move-Out</td><td style="padding:15px 12px;color:#4b5679">An empty-unit reset before you move in or hand back the keys</td><td style="padding:15px 12px;text-align:right;font:600 16px Inter;white-space:nowrap">Quoted by size</td></tr>
+      <tr style="border-top:1px solid #e2e7f0"><td style="padding:15px 12px;font-weight:700">Monthly Plan</td><td style="padding:15px 12px;color:#4b5679">A regular monthly cleaning to keep things fresh</td><td style="padding:15px 12px;text-align:right;font:700 21px Poppins;white-space:nowrap">$169<span style="font:500 14px Inter;color:#6b7593"> /visit</span></td></tr>
+      <tr style="border-top:1px solid #e2e7f0;border-bottom:1px solid #e2e7f0"><td style="padding:15px 12px;font-weight:700">Commercial Cleaning</td><td style="padding:15px 12px;color:#4b5679">Offices, buildings and post-construction</td><td style="padding:15px 12px;text-align:right;font:600 16px Inter;white-space:nowrap">Custom quote</td></tr>
+    </tbody>
+  </table>
+  <div class="note" style="margin-top:20px">All prices <b>plus tax</b>. Starting prices are based on a 1 bed / 1 bath apartment; larger homes are quoted by bedrooms and bathrooms. Baseboards are included in every tier.</div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 5</span></div>
+</section>
+
+<!-- 6 BASIC -->
+<section class="pg">
+  <div class="eb">Service checklist</div>
+  <h2>Basic Cleaning</h2>
+  <div style="display:flex;align-items:center;gap:18px;margin-bottom:22px"><span class="price">$199 <small>starting at, + tax</small></span><p style="margin:0;font-size:16px">A full refresh of a home that is already in good shape.</p></div>
+  <div class="g2" style="gap:20px 34px">
+    <div><div class="colh">Kitchen</div><ul class="list">
+      <li><svg class="ic"><use href="#i-check"/></svg>Sanitize countertops and backsplash</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Stovetop (surface only)</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Sink and faucet</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Exterior of fridge, oven and dishwasher</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Microwave inside and outside</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Cabinet exteriors</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Sweep, mop, empty trash and replace liner (if provided)</li></ul></div>
+    <div><div class="colh">Bathrooms</div><ul class="list">
+      <li><svg class="ic"><use href="#i-check"/></svg>Toilet inside and outside</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Bathtub and shower</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Sink, counters, faucets and fixtures</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Mirrors and accessible surfaces</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Sweep, mop and empty trash</li></ul></div>
+    <div><div class="colh">Bedrooms</div><ul class="list">
+      <li><svg class="ic"><use href="#i-check"/></svg>Dust accessible furniture, shelves and nightstands</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Mirrors</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Make beds (existing linens)</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Light tidying</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Vacuum carpets and rugs, sweep and mop</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Empty trash</li></ul></div>
+    <div><div class="colh">Living room &amp; common areas</div><ul class="list">
+      <li><svg class="ic"><use href="#i-check"/></svg>Dust furniture, tables and shelves</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Mirrors and accessible glass</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Light dusting of electronics (exterior)</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Straighten cushions and blankets</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Vacuum rugs, sweep and mop floors</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Empty trash</li></ul></div>
+  </div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 6</span></div>
+</section>
+
+<!-- 7 DEEP -->
+<section class="pg">
+  <div class="eb">Most popular</div>
+  <h2>Deep Cleaning All-Included</h2>
+  <div style="display:flex;align-items:center;gap:18px;margin-bottom:24px"><span class="price">$250 <small>starting at, + tax</small></span><p style="margin:0;font-size:16px">Our most booked service and the best way to start.</p></div>
+  <p class="lede">Everything in Basic Cleaning, with more time and more detail in every room. It is the clean we recommend for a first visit, before a monthly plan, or whenever your home needs a real reset.</p>
+  <div class="g2" style="margin:24px 0">
+    <div class="card"><h3><svg class="ic"><use href="#i-check"/></svg>Every Basic task, deeper</h3><p>Kitchen, bathrooms, bedrooms and living areas, with extra attention to buildup and the spots that get skipped.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-check"/></svg>Baseboards in every room</h3><p>Wiped room by room, included at no extra cost.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-check"/></svg>Interior windows</h3><p>Glass and sills on the inside of your windows.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-check"/></svg>All supplies included</h3><p>We bring professional products for every surface.</p></div>
+  </div>
+  <div class="note"><b>Not included in Deep Cleaning:</b> inside the fridge, oven and cabinets, and walls. Want inside the appliances? Choose <b>Premium Steam Clean</b>, or add <b>steam cleaning from $89 + tax</b>. Inside cabinets and organizing are available as extras.</div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 7</span></div>
+</section>
+
+<!-- 8 STEAM -->
+<section class="pg">
+  <div class="eb">Steam services</div>
+  <h2>When you want it spotless, add steam.</h2>
+  <p class="lede" style="margin-bottom:26px">Steam lifts grease and grime that wiping leaves behind, inside the appliances you use every day.</p>
+  <div class="navy" style="border-radius:22px;padding:34px 38px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px"><h3 style="color:#fff;font-size:28px"><svg class="ic" style="width:30px;height:30px;vertical-align:-6px;margin-right:8px"><use href="#i-steam"/></svg>Premium Steam Clean</h3><span style="font:700 34px Poppins;color:#2DA8DD;white-space:nowrap">$325</span></div>
+    <p style="font-size:17px">Our full deep clean plus steam cleaning, including inside the oven, fridge and microwave. The most complete clean we offer for an occupied home.</p>
+    <p style="margin:0;font-size:14px;color:#a9b5da">Starting at, + tax, 1 bed / 1 bath</p>
+  </div>
+  <div class="g2" style="margin-top:20px">
+    <div class="card" style="padding:28px"><div style="display:flex;justify-content:space-between;gap:10px"><h3>Kitchen Steam Cleaning</h3><span style="font:700 24px Poppins;white-space:nowrap">$189</span></div><p>Kitchen only. Includes inside the fridge and oven. Perfect before hosting, after a move or after a long time without a deep clean.</p></div>
+    <div class="card" style="padding:28px"><div style="display:flex;justify-content:space-between;gap:10px"><h3>Steam add-on</h3><span style="font:700 24px Poppins;white-space:nowrap">from $89</span></div><p>Add steam to any Deep Cleaning or Move-In / Move-Out. Tell us when you book, or ask for it on your quote.</p></div>
+  </div>
+  <div class="note" style="margin-top:20px">All prices plus tax.</div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 8</span></div>
+</section>
+
+<!-- 9 MOVE IN OUT -->
+<section class="pg">
+  <div class="eb">Moving?</div>
+  <h2>Move-In / Move-Out Deep Cleaning</h2>
+  <p class="lede" style="margin-bottom:22px">A top-to-bottom reset of the empty unit, so you start fresh or hand back the keys with confidence. Quoted by unit size (bedrooms and bathrooms).</p>
+  <div class="g2" style="gap:20px 34px">
+    <div><div class="colh">Kitchen</div><ul class="list">
+      <li><svg class="ic"><use href="#i-check"/></svg>Inside the fridge and oven</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Inside and outside of cabinets</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Countertops, backsplash, sink and faucet</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Stovetop and appliance exteriors</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Microwave inside and out</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Floors swept and mopped</li></ul></div>
+    <div><div class="colh">Bathrooms</div><ul class="list">
+      <li><svg class="ic"><use href="#i-check"/></svg>Toilet, inside and out</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Bathtub, shower and tile</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Sink, counters, faucets and fixtures</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Mirrors and accessible surfaces</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Floors swept and mopped</li></ul></div>
+    <div><div class="colh">Bedrooms &amp; living areas</div><ul class="list">
+      <li><svg class="ic"><use href="#i-check"/></svg>Interior windows</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Dusting of shelves and surfaces</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Mirrors and accessible glass</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Floors vacuumed and mopped</li></ul></div>
+    <div><div class="colh">Throughout the unit</div><ul class="list">
+      <li><svg class="ic"><use href="#i-check"/></svg>Baseboards in every room</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Trash removed</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Left ready to move in or show</li></ul></div>
+  </div>
+  <div class="note" style="margin-top:24px"><b>Add-on:</b> steam cleaning from $89 + tax. <b>Not included:</b> walls, laundry and organizing (available as extras, quoted separately). Realtors and property managers: ask about our Realtor Partner Club.</div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 9</span></div>
+</section>
+
+<!-- 10 MONTHLY -->
+<section class="pg">
+  <div class="eb">Monthly plan</div>
+  <h2>Clean once. Stay clean every month.</h2>
+  <div style="display:flex;align-items:center;gap:18px;margin:8px 0 24px"><span class="price">$169 <small>per visit, + tax</small></span><p style="margin:0;font-size:16px">A regular monthly cleaning, booked on your schedule.</p></div>
+  <p class="lede">The Monthly Plan keeps your home in shape with a regular cleaning every month. It is a maintenance clean, not a deep cleaning, so it works best once your home has had a full reset.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0">
+    <div class="card" style="text-align:center;padding:26px 18px"><div style="font:800 46px/1 Poppins;color:#2DA8DD">1</div><h3 style="margin-top:10px">Start with a Deep Cleaning</h3><p>We reset the whole home first.</p></div>
+    <div class="card" style="text-align:center;padding:26px 18px"><div style="font:800 46px/1 Poppins;color:#2DA8DD">2</div><h3 style="margin-top:10px">Pick your monthly day</h3><p>Same team standard, every visit.</p></div>
+    <div class="card" style="text-align:center;padding:26px 18px"><div style="font:800 46px/1 Poppins;color:#2DA8DD">3</div><h3 style="margin-top:10px">Come home to clean</h3><p>No more weekend scrubbing.</p></div>
+  </div>
+  <div class="navy" style="border-radius:22px;padding:30px 36px">
+    <h3 style="color:#fff;font-size:22px">Great for</h3>
+    <ul class="list" style="columns:2;column-gap:28px">
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>Busy professionals</li>
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>Families with kids and pets</li>
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>Landlords and owners</li>
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>Shared apartments</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 10</span></div>
+</section>
+
+<!-- 11 COMMERCIAL -->
+<section class="pg">
+  <div class="eb">Commercial</div>
+  <h2>Offices, buildings and job sites.</h2>
+  <p class="lede" style="margin-bottom:26px">We bring the same checklist discipline to commercial spaces, with paperwork your building and management company will ask for.</p>
+  <div class="g2">
+    <div class="card"><h3><svg class="ic"><use href="#i-build"/></svg>Office cleaning</h3><p>Workspaces, kitchens, restrooms and common areas, on a schedule that fits your hours.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-home"/></svg>Residential buildings</h3><p>Hallways, wall landings, baseboards, lobbies and shared spaces for condos and rentals.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-box"/></svg>Post-construction</h3><p>Dust and debris cleanup after a renovation, so the space is ready to use.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-cal"/></svg>Recurring contracts</h3><p>Weekly or monthly service, priced per contract after a walkthrough or photos.</p></div>
+  </div>
+  <div class="navy" style="border-radius:22px;padding:30px 36px;margin-top:22px">
+    <h3 style="color:#fff;font-size:22px;margin-bottom:12px">Built for property managers</h3>
+    <ul class="list">
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>COI sent straight to your building before we arrive</li>
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>Job reports with photos of the work</li>
+      <li style="color:#fff"><svg class="ic"><use href="#i-check"/></svg>Written quotes, deposits as agreed in your contract</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 11</span></div>
+</section>
+
+<!-- 12 EXTRAS -->
+<section class="pg">
+  <div class="eb">Extras &amp; good to know</div>
+  <h2>Make it yours.</h2>
+  <p class="lede" style="margin-bottom:24px">Add what your home needs. Ask when you book and we include it in your written quote.</p>
+  <div class="g2">
+    <div class="card"><h3><svg class="ic"><use href="#i-steam"/></svg>Steam cleaning</h3><p>From $89 + tax on any Deep Cleaning or Move-In / Move-Out.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-box"/></svg>Inside cabinets</h3><p>Available as an extra on any plan. Included in Move-In / Move-Out.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-home"/></svg>Organizing</h3><p>Closets, pantries and shelves, available as an add-on.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-spray"/></svg>Walls</h3><p>Quoted separately. Send us a few photos first so we can confirm the scope.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-leaf"/></svg>Eco-friendly products</h3><p>Available by request at no hassle. Just let us know.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-check"/></svg>Beds and linens</h3><p>We make beds and change linens the way you ask, with linens you provide.</p></div>
+  </div>
+  <div class="note" style="margin-top:22px"><b>Not included in our services:</b> laundry. Windows are cleaned on the interior only.</div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 12</span></div>
+</section>
+
+<!-- 13 HOW TO BOOK -->
+<section class="pg">
+  <div class="eb">How it works</div>
+  <h2>Booked in minutes. Clean by tomorrow.</h2>
+  <div style="margin:30px 0 10px;display:grid;gap:24px">
+    <div style="display:flex;gap:22px"><div style="flex:none;width:56px;height:56px;border-radius:50%;background:#2A3461;color:#fff;display:grid;place-items:center;font:700 24px Poppins">1</div><div><h3 style="font-size:23px">Tell us about your space</h3><p>Book online at cleancleanersnyc.com, or call or text (929) 760-5230 with your address, size (beds/baths) and date.</p></div></div>
+    <div style="display:flex;gap:22px"><div style="flex:none;width:56px;height:56px;border-radius:50%;background:#2A3461;color:#fff;display:grid;place-items:center;font:700 24px Poppins">2</div><div><h3 style="font-size:23px">Get your price in writing</h3><p>You receive a clear quote plus tax. A deposit secures your date.</p></div></div>
+    <div style="display:flex;gap:22px"><div style="flex:none;width:56px;height:56px;border-radius:50%;background:#2A3461;color:#fff;display:grid;place-items:center;font:700 24px Poppins">3</div><div><h3 style="font-size:23px">We arrive with everything</h3><p>Our insured team brings all supplies and follows the checklist for your service.</p></div></div>
+    <div style="display:flex;gap:22px"><div style="flex:none;width:56px;height:56px;border-radius:50%;background:#2DA8DD;color:#132050;display:grid;place-items:center;font:700 24px Poppins">4</div><div><h3 style="font-size:23px">Enjoy, and tell us how we did</h3><p>Not 100% happy? Let us know and we come back within 24 to 48 hours to make it right.</p></div></div>
+  </div>
+  <div class="navy" style="border-radius:22px;padding:32px 38px;margin-top:22px;display:flex;gap:24px;align-items:center;justify-content:space-between">
+    <div><h3 style="color:#fff;font-size:26px">Ready when you are</h3><p style="margin:0">Same-week and next-day spots open up often.</p></div>
+    <a class="btn" href="/book.html" style="white-space:nowrap;text-decoration:none">cleancleanersnyc.com</a>
+  </div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 13</span></div>
+</section>
+
+<!-- 14 POLICIES -->
+<section class="pg">
+  <div class="eb">Policies &amp; payment</div>
+  <h2>No surprises, ever.</h2>
+  <p class="lede" style="margin-bottom:24px">Clear rules make for happy clients. Here is how we work.</p>
+  <div class="g2">
+    <div class="card"><h3><svg class="ic"><use href="#i-tag"/></svg>Pricing</h3><p>All prices are plus tax. Starting prices are for a 1 bed / 1 bath apartment, and your final price is in writing before you book.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-cal"/></svg>Deposit</h3><p>A deposit is required to reserve your date. Commercial deposits are set in your contract.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-redo"/></svg>Re-clean guarantee</h3><p>Tell us what we missed and we return to fix it within 24 to 48 hours.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-shield"/></svg>Insurance</h3><p>General Liability and Workers' Comp coverage. COI available for your building.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px;padding:26px 28px">
+    <h3><svg class="ic"><use href="#i-card"/></svg>Payments we accept</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px">
+      <span style="background:#fff;border:1px solid #d9e0ec;border-radius:10px;padding:8px 14px;font-weight:600">Visa</span>
+      <span style="background:#fff;border:1px solid #d9e0ec;border-radius:10px;padding:8px 14px;font-weight:600">Mastercard</span>
+      <span style="background:#fff;border:1px solid #d9e0ec;border-radius:10px;padding:8px 14px;font-weight:600">American Express</span>
+      <span style="background:#fff;border:1px solid #d9e0ec;border-radius:10px;padding:8px 14px;font-weight:600">Discover</span>
+      <span style="background:#fff;border:1px solid #d9e0ec;border-radius:10px;padding:8px 14px;font-weight:600">Apple Pay</span>
+      <span style="background:#fff;border:1px solid #d9e0ec;border-radius:10px;padding:8px 14px;font-weight:600">Google Pay</span>
+      <span style="background:#fff;border:1px solid #d9e0ec;border-radius:10px;padding:8px 14px;font-weight:600">Zelle</span>
+      <span style="background:#fff;border:1px solid #d9e0ec;border-radius:10px;padding:8px 14px;font-weight:600">Venmo</span>
+    </div>
+    <p>We do not accept cash.</p>
+  </div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 14</span></div>
+</section>
+
+<!-- 15 SERVICE AREA -->
+<section class="pg">
+  <div class="eb">Where we clean</div>
+  <h2>All five boroughs. Every neighborhood.</h2>
+  <p class="lede" style="margin-bottom:24px">From Battery Park to the Bronx, DUMBO to Staten Island. If it is in New York City, we will be there.</p>
+  <svg viewBox="0 0 690 420" style="width:100%;height:auto;display:block" role="img" aria-label="Simplified map of the five NYC boroughs">
+    <rect x="0" y="0" width="690" height="420" rx="22" fill="#e8f6fd"/>
+    <path d="M300 40 L360 30 L420 60 L430 120 L380 150 L320 135 L290 95 Z" fill="#2A3461"/>
+    <path d="M250 110 L290 100 L318 140 L320 230 L300 290 L272 300 L258 220 Z" fill="#2DA8DD"/>
+    <path d="M330 150 L390 150 L470 140 L560 160 L600 230 L540 270 L440 260 L370 230 L330 200 Z" fill="#3a4a8c"/>
+    <path d="M300 300 L330 230 L380 245 L450 280 L470 340 L410 380 L330 370 L295 340 Z" fill="#1e7fac"/>
+    <path d="M60 290 L170 262 L245 295 L235 372 L150 400 L60 372 Z" fill="#5664a6"/>
+    <g font-family="Poppins,sans-serif" font-weight="700" font-size="20" fill="#fff" text-anchor="middle">
+      <text x="362" y="95">Bronx</text>
+      <text x="288" y="205" transform="rotate(-80 288 205)">Manhattan</text>
+      <text x="470" y="215">Queens</text>
+      <text x="385" y="325">Brooklyn</text>
+      <text x="152" y="340">Staten Island</text>
+    </g>
+  </svg>
+  <p style="font-size:13px;margin:8px 0 0;color:#6b7593">Illustration, not to scale.</p>
+  <div class="g2" style="margin-top:18px">
+    <div class="card"><h3><svg class="ic"><use href="#i-home"/></svg>Residential</h3><p>Studios, apartments, townhouses and family homes in every borough.</p></div>
+    <div class="card"><h3><svg class="ic"><use href="#i-build"/></svg>Commercial</h3><p>Offices, condos, rental buildings and post-construction sites.</p></div>
+  </div>
+  <div class="foot"><span>Clean Cleaners NYC</span><span>cleancleanersnyc.com · 15</span></div>
+</section>
+
+<!-- 16 BACK COVER -->
+<section class="pg" style="padding:0;text-align:center">
+  <div style="padding:110px 80px 0"><img src="/logo-transparent.png" alt="Clean Cleaners NYC logo" style="width:300px"></div>
+  <h2 style="font-size:46px;margin:26px 0 26px">Let's get your home ready.</h2>
+  <div style="font:700 25px/1.9 Poppins,sans-serif">
+    <div><span style="color:#2DA8DD">Call or text </span><a href="tel:+19297605230" style="color:inherit;text-decoration:none">(929) 760-5230</a></div>
+    <div><span style="color:#2DA8DD">Email </span><a href="mailto:hello@cleancleanersnyc.com" style="color:inherit;text-decoration:none">hello@cleancleanersnyc.com</a></div>
+    <div><span style="color:#2DA8DD">Book online </span>cleancleanersnyc.com</div>
+  </div>
+  <div style="margin:30px 0"><a class="btn" href="/book.html" style="text-decoration:none">Book your cleaning</a></div>
+  <img src="/bbb-badge.png" alt="BBB Accredited Business" style="width:330px">
+  <div style="position:absolute;left:0;right:0;bottom:0;height:150px;background:#2A3461;display:grid;place-items:center">
+    <p style="margin:0;font:700 28px Poppins,sans-serif;color:#2DA8DD">CALL US TODAY FOR A CLEANING TOMORROW!</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+{
+const P=[...document.querySelectorAll('#src > .pg')].map(s=>s.outerHTML);
+const n=P.length, W=850, H=1100;
+const book=document.getElementById('book'), fit=document.getElementById('fit'), stage=document.getElementById('stage');
+const L=document.getElementById('L'), R=document.getElementById('R'), count=document.getElementById('count');
+const bPrev=document.getElementById('prev'), bNext=document.getElementById('next');
+let single=false, p=0, busy=false, scale=1;
+const pageHTML=i=>(i>=0&&i<n)?P[i]+'<div class="shade"></div>':'';
+const kOf=pp=>Math.floor((pp+1)/2);
+function layout(){
+  single = stage.clientWidth < 760 || stage.clientWidth < stage.clientHeight*0.95;
+  book.classList.toggle('single',single);
+  const bw=single?W:2*W, aw=stage.clientWidth-24, ah=stage.clientHeight-72;
+  scale=Math.min(aw/bw, ah/H);
+  fit.style.width=bw*scale+'px'; fit.style.height=H*scale+'px';
+  book.style.width=bw+'px'; book.style.height=H+'px'; book.style.transform='scale('+scale+')';
+  L.style.left='0px'; R.style.left=(single?0:W)+'px'; L.style.display=single?'none':'';
+  render();
+}
+function render(){
+  if(single){ R.innerHTML=pageHTML(p); book.style.translate='0px'; count.textContent=(p+1)+' / '+n; bPrev.disabled=p<=0; bNext.disabled=p>=n-1; }
+  else{
+    const k=kOf(p); L.innerHTML=pageHTML(2*k-1); R.innerHTML=pageHTML(2*k);
+    const shift = k===0 ? -W/2 : (2*k>=n ? W/2 : 0);
+    book.style.translate=(shift*scale)+'px';
+    const a=2*k, b=2*k+1;
+    count.textContent = k===0 ? '1 / '+n : (2*k>=n ? n+' / '+n : a+'-'+b+' / '+n);
+    bPrev.disabled=k<=0; bNext.disabled=2*k>=n;
+  }
+  try{ history.replaceState(null,'',location.pathname+'#page-'+(p+1)); }catch(e){}
+}
+function leaf(front,back,left){
+  const el=document.createElement('div'); el.className='leaf';
+  el.style.left=left+'px';
+  el.innerHTML='<div class="face">'+pageHTML(front)+'</div><div class="face back">'+pageHTML(back)+'</div>';
+  book.appendChild(el); return el;
+}
+function animate(el,from,to,done){
+  el.style.transition='none'; el.style.transform='rotateY('+from+'deg)'; void el.offsetWidth;
+  el.style.transition=''; requestAnimationFrame(()=>{el.style.transform='rotateY('+to+'deg)';});
+  let fin=false; const end=()=>{if(fin)return;fin=true;el.remove();done();busy=false;};
+  el.addEventListener('transitionend',end,{once:true}); setTimeout(end,1100);
+}
+function go(dir){
+  if(busy) return;
+  if(single){
+    const t=p+dir; if(t<0||t>=n) return; busy=true;
+    if(dir>0){ const el=leaf(p,-1,0); R.innerHTML=pageHTML(t); animate(el,0,-180,()=>{p=t;render();}); }
+    else { const el=leaf(t,-1,0); animate(el,-180,0,()=>{p=t;render();}); }
+    return;
+  }
+  const k=kOf(p);
+  if(dir>0){ if(2*k>=n) return; busy=true;
+    const el=leaf(2*k,2*k+1,W); R.innerHTML=pageHTML(2*k+2);
+    if(k===0) book.style.translate='0px';
+    if(2*k+2>=n) book.style.translate=(W/2*scale)+'px';
+    animate(el,0,-180,()=>{p=2*k+1;render();});
+  } else { if(k<=0) return; busy=true;
+    const el=leaf(2*k-2,2*k-1,W); L.innerHTML=pageHTML(2*k-3);
+    if(k===1) book.style.translate=(-W/2*scale)+'px'; else book.style.translate='0px';
+    animate(el,-180,0,()=>{p=Math.max(0,2*k-3);render();});
+  }
+}
+function jump(t){ if(busy) return; p=Math.max(0,Math.min(n-1,t)); render(); }
+bPrev.addEventListener('click',()=>go(-1)); bNext.addEventListener('click',()=>go(1));
+document.getElementById('first').addEventListener('click',()=>jump(0));
+document.getElementById('last').addEventListener('click',()=>jump(n-1));
+document.getElementById('full').addEventListener('click',()=>{ try{ const r=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(); if(r&&r.catch) r.catch(()=>{}); }catch(e){} });
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowRight') go(1); else if(e.key==='ArrowLeft') go(-1); });
+let sx=null, moved=false;
+stage.addEventListener('pointerdown',e=>{ if(e.target.closest('button,a')) return; sx=e.clientX; moved=false; });
+stage.addEventListener('pointerup',e=>{
+  if(sx===null) return; const dx=e.clientX-sx; sx=null;
+  if(Math.abs(dx)>40){ go(dx<0?1:-1); return; }
+  const r=fit.getBoundingClientRect(); if(e.clientY<r.top||e.clientY>r.bottom) return;
+  const mid = single ? r.left + r.width*0.35 : r.left + r.width/2 + parseFloat(book.style.translate||0);
+  go(e.clientX<mid?-1:1);
+});
+const m=/^#page-(\d+)$/.exec(location.hash); if(m) p=Math.max(0,Math.min(n-1,(+m[1])-1));
+const ro=new ResizeObserver(layout); ro.observe(stage);
+setTimeout(()=>{const h=document.getElementById('hint'); if(h) h.style.opacity='0';},6000);
+}
+</script>
+</body>
+</html>
