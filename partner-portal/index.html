@@ -106,6 +106,11 @@
 <p style="color:var(--muted);font-size:14px">Your followers get 20% off their first cleaning.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pp-btn" type="button" id="pp-copycode">Copy code</button><button class="pp-btn" type="button" id="pp-copycap">Copy a caption</button></div></div>
 </div>
+<div class="card stack" style="gap:12px"><b style="font-size:19px;color:var(--navy)">Your booking link</b>
+<p style="color:var(--muted);font-size:14px;margin:0">Your code is already applied. Followers who book here get 20% off automatically, and the booking counts for you.</p>
+<div id="pp-link" style="background:var(--blue-tint,#DDF1FA);border-radius:14px;padding:12px 14px;font-weight:700;color:var(--navy);font-size:14px;word-break:break-all"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pp-btn" type="button" id="pp-copylink">Copy link</button><a class="pp-btn" id="pp-openlink" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Open booking page</a></div>
+<div style="border-top:1px solid var(--line,#E1E6EF);padding-top:12px;font-size:14px;line-height:1.6"><b style="color:var(--navy)">How to share it</b><br>&#128241; <b>Stories:</b> add a Link sticker with your link (title it &ldquo;20% OFF my cleaners&rdquo;) and show your code on screen.<br>&#127916; <b>Reel:</b> say and show your code. Caption: &ldquo;Use my code <span class="pp-codeinline">CODE</span> for 20% off your first cleaning with @cleancleanersnyc, link in bio.&rdquo;<br>&#128279; <b>Bio:</b> add your link while your Reel is new.</div></div>
 
 <div class="card stack" style="gap:14px"><b style="font-size:19px;color:var(--navy)">Creator Club levels</b>
 <div class="pp-ladder" id="pp-ladder">
@@ -139,7 +144,7 @@ function show(data){
  var sum=function(a){return a.reduce(function(s,x){return s+rv(x)},0)};
  var n=done.length;
  $("pp-hello").textContent="Hi, "+(p.name||"partner")+"!";
- $("pp-mycode").textContent=p.code;
+ $("pp-mycode").textContent=p.code; var BL="https://widget.zenbooker.com/book/cleancleanersnycllc?coupon_code="+encodeURIComponent(p.code); $("pp-link").textContent=BL; $("pp-openlink").href=BL; [].forEach.call(document.querySelectorAll(".pp-codeinline"),function(s){s.textContent=p.code});
  $("s-total").textContent=money(sum(done));$("s-paid").textContent=money(sum(paid));
  $("s-pending").textContent=money(sum(done)-sum(paid));$("s-clients").textContent=n;
  var lvl=1;if(n>=5||/done|yes/i.test(p.kitchen||""))lvl=2;if(n>=7)lvl=3;if(n>=10||p.ambassador)lvl=4;
@@ -169,7 +174,7 @@ $("pp-form").addEventListener("submit",function(ev){ev.preventDefault();err("");
 });
 $("pp-out").addEventListener("click",function(){$("pp-dash").style.display="none";$("pp-loginwrap").style.display="block";$("pp-pin").value=""});
 function copy(t,btn){var o=btn.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent="Copied!";setTimeout(function(){btn.textContent=o},1500)}).catch(function(){prompt("Copy this:",t)})}
-$("pp-copycode").addEventListener("click",function(){copy($("pp-mycode").textContent,this)});
+$("pp-copylink").addEventListener("click",function(){copy($("pp-link").textContent,this)}); $("pp-copycode").addEventListener("click",function(){copy($("pp-mycode").textContent,this)});
 $("pp-copycap").addEventListener("click",function(){var c=$("pp-mycode").textContent;copy("NYC friends! I booked @cleancleanersnyc and my place is spotless. Use my code "+c+" for 20% off your first cleaning. Book at cleancleanersnyc.com #ad",this)});
 })();
 </script>
