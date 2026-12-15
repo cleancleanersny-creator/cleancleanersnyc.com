@@ -1,0 +1,4 @@
+# GitHub Pages build settings.
+# Keep the internal AI collaboration docs in the repo, but do not publish them on cleancleanersnyc.com.
+exclude:
+  - docs
