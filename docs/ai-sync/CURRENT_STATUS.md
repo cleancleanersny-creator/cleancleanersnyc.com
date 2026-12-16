@@ -26,8 +26,9 @@ Labels: PROPOSED, APPROVED, IMPLEMENTED, TESTED, IN REVIEW, DEPLOYED
 |---|---|---|
 | `docs/ai-sync/` shared docs (this folder) | DEPLOYED (Dec 15) | Claude |
 | Branch protection on `main` | DEPLOYED (Dec 15) | Claude |
-| Creator Club 2.0, public page `referral-partners/` | IN REVIEW (PR) | Claude |
-| Creator Club 2.0, Apps Script, Partner Portal, Creator Agreement, emails | APPROVED, not started | Claude |
+| Creator Club 2.0, public page `referral-partners/` (new levels ladder and rewards) | IN REVIEW (PR #3) | Claude |
+| Creator Club 2.0, Partner Portal level view (shows only for Program version 2) | IN REVIEW (PR #3) | Claude |
+| Creator Club 2.0, Apps Script (version flag, qualifying referrals, $ by version), Creator Agreement, emails | APPROVED, not started | Claude |
 | Cleanup of old backup branches into tags | PROPOSED | Claude |
 | Mikey Clean Phase 2 (AI answers) | PROPOSED, on hold | Claude |
 
