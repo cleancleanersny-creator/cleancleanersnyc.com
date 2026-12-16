@@ -69,6 +69,44 @@
 .pp-pill{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
 .pp-pill.Paid{background:#e5f4e4;color:#1e6b2a}.pp-pill.Completed{background:var(--blue-tint);color:var(--navy)}.pp-pill.Booked{background:#f9eeda;color:#7a4d00}.pp-pill.Cancelled{background:#f0efec;color:#6b6b6b}
 .pp-empty{color:var(--muted);text-align:center;padding:28px}
+.pp-pill.Reward{background:#e5f4e4;color:#1e6b2a}
+.cr-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.cr-grid>*{min-width:0}
+.cr-rates{background:var(--navy);color:#fff;border-radius:24px;padding:12px 28px 24px;box-shadow:0 18px 44px rgba(42,52,97,.22)}
+.cr-row{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.cr-row:last-of-type{border-bottom:0}
+.cr-head{display:flex;align-items:center;gap:16px}
+.cr-ico{flex:0 0 auto;width:56px;height:56px;border-radius:16px;background:var(--blue-tint);color:var(--blue-dk);display:flex;align-items:center;justify-content:center}
+.cr-ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cr-name{flex:1;min-width:0}
+.cr-lvl{display:block;font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#9FDCF5}
+.cr-name b{display:block;font-family:Montserrat,sans-serif;font-size:21px;font-weight:800;color:#fff;line-height:1.2}
+.cr-name small{display:block;font-size:14px;color:#C9D2EA;margin-top:2px}
+.cr-pct{font-family:Montserrat,sans-serif;font-size:clamp(24px,2.6vw,32px);font-weight:900;color:#fff;white-space:nowrap}
+.cr-track{height:8px;border-radius:999px;background:rgba(255,255,255,.12);margin:16px 0 10px;overflow:hidden}
+.cr-track i{display:block;height:100%;border-radius:999px;background:var(--blue)}
+.cr-ex{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#C9D2EA}
+.cr-ex span:last-child{white-space:nowrap}
+.cr-ex s{opacity:.75;margin-right:8px}
+.cr-ex b{color:#fff;font-size:16px}
+.cr-foot{font-size:13px;color:#C9D2EA;margin:8px 0 0}
+.cr-rewards{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px 24px 8px}
+.cr-rewards h3{font-size:21px;margin:0 0 4px}
+.cr-rewards>p{color:var(--muted);margin:0 0 8px;font-size:15px}
+.cr-rw{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.cr-rw:last-child{border-bottom:0}
+.cr-rw img{flex:0 0 auto;width:104px;height:104px;object-fit:cover;border-radius:18px;background:var(--blue-tint)}
+.cr-rw span{display:block;font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cr-rw b{display:block;font-size:17px;color:var(--navy);line-height:1.3;margin-top:2px}
+.cr-rw p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.cr-rw em{display:block;font-style:normal;font-weight:800;color:var(--blue-dk);font-size:15px;margin-top:4px}
+.cr-row.cr-locked{opacity:.55}
+.cr-row.cr-now .cr-ico{background:var(--blue);color:#fff}
+.cr-here{display:inline-block;margin-left:8px;vertical-align:middle;font-family:Manrope,sans-serif;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--blue);color:var(--navy);border-radius:999px;padding:3px 9px}
+.cr-rw.cr-got em::after{content:" \2713 Unlocked";color:var(--navy)}
+@media (max-width:1024px){.cr-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cr-rates{padding:8px 18px 18px}.cr-ico{width:48px;height:48px}.cr-rw img{width:84px;height:84px}}
+
 @media (max-width:900px){.pp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.pp-table .hide-s{display:none}.pp-login{padding:24px}}
 </style>
@@ -94,7 +132,7 @@
 <div class="pp-stat hl"><small>Total earned</small><b id="s-total">$0</b></div>
 <div class="pp-stat"><small>Pending payout</small><b id="s-pending">$0</b></div>
 <div class="pp-stat"><small>Paid out</small><b id="s-paid">$0</b></div>
-<div class="pp-stat"><small>Cleanings with your code</small><b id="s-clients">0</b></div>
+<div class="pp-stat"><small id="s-clients-lbl">Cleanings with your code</small><b id="s-clients">0</b></div>
 </div>
 
 <div class="grid g2" style="gap:20px">
@@ -103,26 +141,28 @@
 </div>
 <div class="card stack" style="gap:12px"><b style="font-size:19px;color:var(--navy)">Your code</b>
 <div class="pp-code" id="pp-mycode">CODE</div>
-<p style="color:var(--muted);font-size:14px">Your followers get 20% off their first cleaning.</p>
+<p id="pp-follow" style="color:var(--muted);font-size:14px">Your followers get 20% off their first cleaning.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pp-btn" type="button" id="pp-copycode">Copy code</button><button class="pp-btn" type="button" id="pp-copycap">Copy a caption</button></div></div>
 </div>
+<div class="card stack" id="pp-offer" style="gap:10px;display:none"><b style="font-size:19px;color:var(--navy)">Your first collaboration</b><p id="pp-offer-txt" style="color:var(--ink);margin:0"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pp-badge" id="pp-agree" style="background:var(--blue-tint)"></span><span class="pp-badge" id="pp-content" style="background:var(--blue-tint)"></span></div></div>
 <div class="card stack" style="gap:12px"><b style="font-size:19px;color:var(--navy)">Your booking link</b>
 <p style="color:var(--muted);font-size:14px;margin:0">Your code is already applied. Followers who book here get 20% off automatically, and the booking counts for you.</p>
 <div id="pp-link" style="background:var(--blue-tint,#DDF1FA);border-radius:14px;padding:12px 14px;font-weight:700;color:var(--navy);font-size:14px;word-break:break-all"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="pp-btn" type="button" id="pp-copylink">Copy link</button><a class="pp-btn" id="pp-openlink" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Open booking page</a></div>
 <div style="border-top:1px solid var(--line,#E1E6EF);padding-top:12px;font-size:14px;line-height:1.6"><b style="color:var(--navy)">How to share it</b><br>&#128241; <b>Stories:</b> add a Link sticker with your link (title it &ldquo;20% OFF my cleaners&rdquo;) and show your code on screen.<br>&#127916; <b>Reel:</b> say and show your code. Caption: &ldquo;Use my code <span class="pp-codeinline">CODE</span> for 20% off your first cleaning with @cleancleanersnyc, link in bio.&rdquo;<br>&#128279; <b>Bio:</b> add your link while your Reel is new.</div></div>
 
-<div class="card stack" style="gap:14px"><b style="font-size:19px;color:var(--navy)">Creator Club levels</b>
+<div class="card stack" id="pp-v1" style="gap:14px"><b style="font-size:19px;color:var(--navy)">Creator Club levels</b>
 <div class="pp-ladder" id="pp-ladder">
 <div class="pp-step" data-l="1"><b>Member</b><span>60% OFF Creator Rate on every Deep Cleaning + earn for every new client</span></div>
 <div class="pp-step" data-l="2"><b>Kitchen Experience</b><span>5 cleanings with your code: Steam Kitchen Deep Cleaning</span></div>
 <div class="pp-step" data-l="3"><b>Insider</b><span>7 cleanings: Steam Bathroom Cleaning and Sanitizing</span></div>
 <div class="pp-step" data-l="4"><b>Ambassador</b><span>10 cleanings: Full Deep Cleaning with steam</span></div>
 </div><p id="pp-freebies" style="font-size:14px;color:var(--muted)"></p></div>
+<div class="stack" id="pp-v2" style="gap:14px;display:none"><b style="font-size:19px;color:var(--navy)">Your Creator Club level</b><div class="cr-grid"><div class="cr-rates" id="cr-rates"><div class="cr-row" data-l="1"><div class="cr-head"><div class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-6.5 8-6.5s8 2.1 8 6.5"/></svg></div><div class="cr-name"><span class="cr-lvl">Level 1</span><b>Member</b><small>Upon approval</small></div><div class="cr-pct">30% OFF</div></div><div class="cr-track"><i style="width:50%"></i></div><div class="cr-ex"><span>Example: Deep Cleaning starting at $250 + tax</span><span><s>$250</s><b>$175.00</b></span></div></div><div class="cr-row" data-l="2"><div class="cr-head"><div class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.2l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><div class="cr-name"><span class="cr-lvl">Level 2</span><b>Partner</b><small>3 completed referrals</small></div><div class="cr-pct">35% OFF</div></div><div class="cr-track"><i style="width:58%"></i></div><div class="cr-ex"><span>Example: Deep Cleaning starting at $250 + tax</span><span><s>$250</s><b>$162.50</b></span></div></div><div class="cr-row" data-l="3"><div class="cr-head"><div class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.6 14.2L7.2 22l4.8-2.8 4.8 2.8-1.4-7.8"/></svg></div><div class="cr-name"><span class="cr-lvl">Level 3</span><b>Insider</b><small>6 completed referrals</small></div><div class="cr-pct">45% OFF</div></div><div class="cr-track"><i style="width:75%"></i></div><div class="cr-ex"><span>Example: Deep Cleaning starting at $250 + tax</span><span><s>$250</s><b>$137.50</b></span></div></div><div class="cr-row" data-l="4"><div class="cr-head"><div class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8.5l4.2 4 4.8-7 4.8 7 4.2-4-1.8 9.5H4.8z"/><path d="M4.8 21h14.4"/></svg></div><div class="cr-name"><span class="cr-lvl">Level 4</span><b>Ambassador</b><small>12 completed referrals</small></div><div class="cr-pct">60% OFF</div></div><div class="cr-track"><i style="width:100%"></i></div><div class="cr-ex"><span>Example: Deep Cleaning starting at $250 + tax</span><span><s>$250</s><b>$100.00</b></span></div></div><p class="cr-foot">Prices before tax. Membership discounts do not require additional content after the initial collaboration.</p></div><div class="cr-rewards" id="cr-rewards"><h3>Complimentary rewards</h3><p>Every new level also unlocks a complimentary cleaning for your home.</p><div class="cr-rw" data-l="2"><img src="../assets/img/job-kitchen-1.webp" alt="Steam kitchen deep cleaning by Clean Cleaners NYC" width="104" height="104" loading="lazy"><div><span>Level 2 &middot; 3 referrals</span><b>Complimentary Kitchen Experience</b><p>Steam Kitchen Deep Cleaning.</p><em>+ 35% membership discount</em></div></div><div class="cr-rw" data-l="3"><img src="../assets/img/job-tub-1.webp" alt="Steam bathroom cleaning and sanitizing by Clean Cleaners NYC" width="104" height="104" loading="lazy"><div><span>Level 3 &middot; 6 referrals</span><b>Complimentary Bathroom Experience</b><p>Steam Bathroom Cleaning and Sanitizing.</p><em>+ 45% membership discount</em></div></div><div class="cr-rw" data-l="4"><img src="../assets/img/apartment-living-room.webp" alt="Apartment after a full deep cleaning by Clean Cleaners NYC" width="104" height="104" loading="lazy"><div><span>Level 4 &middot; 12 referrals</span><b>Complimentary Deep Cleaning</b><p>Full Deep Cleaning with steam.</p><em>+ 60% membership discount</em></div></div></div></div><p id="pp-freebies2" style="font-size:14px;color:var(--muted);margin:0"></p></div>
 
 <div class="card stack" style="gap:8px;overflow-x:auto"><b style="font-size:19px;color:var(--navy)">Your new clients</b>
 <table class="pp-table"><thead><tr><th>Date</th><th>Client</th><th class="hide-s">Service</th><th>Status</th><th>Reward</th></tr></thead><tbody id="pp-rows"></tbody></table>
-<p style="font-size:13px;color:var(--muted)">You earn a reward when a new client completes their first cleaning with your code. Repeat bookings are not included. Updated by our team every week.</p></div>
+<p style="font-size:13px;color:var(--muted)">You earn a reward when a new client completes their first cleaning with your code. Repeat bookings are not included. Updated automatically every hour.</p></div>
 </div></section>
 
 <script>
@@ -138,8 +178,10 @@ var $=function(id){return document.getElementById(id)};
 function money(n){return "$"+n.toLocaleString("en-US")}
 function show(data){
  var p=data.partner,r=data.referrals||[];
- var done=r.filter(function(x){return x.status==="Completed"||x.status==="Paid"});
- var paid=r.filter(function(x){return x.status==="Paid"});
+ var isPaid=function(x){return /^(paid|reward paid)$/i.test(String(x.status||"").trim())};
+ var isDone=function(x){var t=String(x.status||"").trim();return /^completed/i.test(t)||isPaid(x)};
+ var done=r.filter(isDone);
+ var paid=r.filter(isPaid);
  var rv=function(x){return (x.reward===null||x.reward===undefined||x.reward==="")?REWARD:(Number(x.reward)||0)};
  var sum=function(a){return a.reduce(function(s,x){return s+rv(x)},0)};
  var n=done.length;
@@ -147,6 +189,7 @@ function show(data){
  $("pp-mycode").textContent=p.code; var BL="https://widget.zenbooker.com/book/cleancleanersnycllc?coupon_code="+encodeURIComponent(p.code); $("pp-link").textContent=BL; $("pp-openlink").href=BL; [].forEach.call(document.querySelectorAll(".pp-codeinline"),function(s){s.textContent=p.code});
  $("s-total").textContent=money(sum(done));$("s-paid").textContent=money(sum(paid));
  $("s-pending").textContent=money(sum(done)-sum(paid));$("s-clients").textContent=n;
+ if(String(p.version||p.program||"")==="2"){showV2(p,r,done,rv);}else{
  var lvl=1;if(n>=5||/done|yes/i.test(p.kitchen||""))lvl=2;if(n>=7)lvl=3;if(n>=10||p.ambassador)lvl=4;
  $("pp-level").textContent=["","Member","Kitchen Experience","Insider","Ambassador"][lvl];
  document.querySelectorAll(".pp-step").forEach(function(s){var l=+s.dataset.l;s.className="pp-step"+(l<lvl?" done":l===lvl?" now done":"")});
@@ -157,9 +200,30 @@ function show(data){
  setTimeout(function(){$("pp-barfill").style.width=Math.max(pct,4)+"%"},50);
  var un=[];if(lvl>=2)un.push("Steam Kitchen Deep Cleaning");if(lvl>=3)un.push("Steam Bathroom Cleaning and Sanitizing");if(lvl>=4)un.push("Full Deep Cleaning with steam");
  $("pp-freebies").textContent=un.length?("Unlocked: "+un.join(", ")+". Text us to schedule."):"Every cleaning booked with your code moves you up a level.";
+ }
  var rows=r.slice().sort(function(a,b){return new Date(b.date)-new Date(a.date)});
- $("pp-rows").innerHTML=rows.length?rows.map(function(x){var rw=(x.status==="Completed"||x.status==="Paid")?money(Number(x.reward)||REWARD):"-";return "<tr><td>"+esc(x.date)+"</td><td><b>"+esc(x.client)+"</b></td><td class='hide-s'>"+esc(x.service)+"</td><td><span class='pp-pill "+esc(x.status)+"'>"+esc(x.status)+"</span></td><td><b>"+rw+"</b></td></tr>"}).join(""):"<tr><td colspan='5' class='pp-empty'>No clients yet. Share your code to get your first one!</td></tr>";
+ $("pp-rows").innerHTML=rows.length?rows.map(function(x){var rw=isDone(x)?money(Number(x.reward)||REWARD):"-";return "<tr><td>"+esc(x.date)+"</td><td><b>"+esc(x.client)+"</b></td><td class='hide-s'>"+esc(x.service)+"</td><td><span class='pp-pill "+esc(x.status)+"'>"+esc(x.status)+"</span></td><td><b>"+rw+"</b></td></tr>"}).join(""):"<tr><td colspan='5' class='pp-empty'>No clients yet. Share your code to get your first one!</td></tr>";
  $("pp-loginwrap").style.display="none";$("pp-dash").style.display="block";window.scrollTo(0,0);
+}
+
+function showV2(p,r,done,rv){
+ var G=[0,3,6,12],P=[30,35,45,60],N=["Member","Partner","Insider","Ambassador"],F=["","Steam Kitchen Deep Cleaning","Steam Bathroom Cleaning and Sanitizing","Full Deep Cleaning with steam"];
+ var q=done.filter(function(x){if(x.qualifying===true||x.first===true)return true;if(x.qualifying===false||x.first===false)return false;return rv(x)>0});
+ var n=q.length,lvl=1;for(var i=1;i<4;i++){if(n>=G[i])lvl=i+1}
+ document.getElementById("pp-v1").style.display="none";document.getElementById("pp-v2").style.display="flex";
+ $("s-clients-lbl").textContent="New customers";$("s-clients").textContent=n;
+ $("pp-follow").textContent="Your followers get 20% off their first cleaning and 15% off recurring cleanings.";
+ $("pp-level").textContent=N[lvl-1]+" · "+P[lvl-1]+"% OFF";
+ document.querySelectorAll("#pp-v2 .cr-row").forEach(function(row){var l=+row.dataset.l;row.classList.toggle("cr-now",l===lvl);row.classList.toggle("cr-locked",l>lvl);var b=row.querySelector(".cr-name b");var h=b.querySelector(".cr-here");if(h)h.remove();if(l===lvl){var t=document.createElement("span");t.className="cr-here";t.textContent="You are here";b.appendChild(t)}});
+ document.querySelectorAll("#pp-v2 .cr-rw").forEach(function(rw){rw.classList.toggle("cr-got",+rw.dataset.l<=lvl)});
+ var pct=100;
+ if(lvl<4){var g=G[lvl],prev=G[lvl-1],left=Math.max(g-n,1);pct=Math.max(0,Math.min(1,(n-prev)/(g-prev)))*100;
+  $("pp-next").innerHTML="<b style='color:var(--navy)'>"+left+" more new customer"+(left>1?"s":"")+"</b> to unlock Level "+(lvl+1)+" "+N[lvl]+": "+P[lvl]+"% OFF your cleanings plus a complimentary "+F[lvl]+".";}
+ else{$("pp-next").innerHTML="<b style='color:var(--navy)'>You are an Ambassador!</b> 60% OFF your cleanings. Text us to schedule your complimentary Full Deep Cleaning with steam.";}
+ setTimeout(function(){$("pp-barfill").style.width=Math.max(pct,4)+"%"},50);
+ var un=[];for(var k=1;k<lvl;k++)un.push(F[k]);
+ $("pp-freebies2").textContent=un.length?("Unlocked: "+un.join(", ")+". Text us to schedule."):"Each new customer who completes and pays for a first cleaning with your code counts toward your next level.";
+ if(p.offer){$("pp-offer").style.display="flex";$("pp-offer-txt").textContent=p.offer;$("pp-agree").textContent="Agreement: "+(p.agreement||"Pending");$("pp-content").textContent="Content: "+(p.content||"Pending");}
 }
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function err(m){var e=$("pp-err");e.textContent=m;e.style.display=m?"block":"none"}
@@ -168,6 +232,7 @@ $("pp-form").addEventListener("submit",function(ev){ev.preventDefault();err("");
  var code=$("pp-code").value.trim().toUpperCase(),pin=$("pp-pin").value.trim();
  try{localStorage.setItem("pp_code",code)}catch(e){}
  if(code==="DEMO"&&pin==="0000"&&location.protocol==="file:"){show(DEMO);return}
+ if(code==="DEMO2"&&pin==="0000"&&location.protocol==="file:"){show({ok:true,partner:{name:"Maria",code:"DEMO2",version:"2",offer:"Creator Collaboration: Deep Cleaning at your personalized Creator Rate, 1 Instagram Story and 1 collaborative Reel.",agreement:"Signed",content:"Story posted, Reel due"},referrals:[{date:"Nov 8, 2026",client:"Jessica R.",service:"Deep Cleaning",status:"Completed",reward:10,first:true},{date:"Oct 30, 2026",client:"Daniel P.",service:"Move Out",status:"Reward paid",reward:10,first:true},{date:"Oct 12, 2026",client:"Ana M.",service:"Deep Cleaning",status:"Reward paid",reward:10,first:true},{date:"Nov 20, 2026",client:"Jessica R.",service:"Recurring Cleaning",status:"Completed",reward:0,first:false},{date:"Nov 14, 2026",client:"Chris L.",service:"Premium Steam",status:"Booked",reward:0,first:true}]});return}
  if(!API_URL){err("The portal is being set up. Please try again soon.");return}
  var b=$("pp-go");b.disabled=true;b.textContent="Loading...";
  fetch(API_URL+"?code="+encodeURIComponent(code)+"&pin="+encodeURIComponent(pin)).then(function(r){return r.json()}).then(function(d){if(d.ok)show(d);else err(d.error||"Code or PIN not found.")}).catch(function(){err("Could not connect. Please try again.")}).finally(function(){b.disabled=false;b.textContent="See my dashboard"});
