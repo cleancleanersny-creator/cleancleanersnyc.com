@@ -89,8 +89,8 @@
 <div class="kt-link"><span id="kt-page" style="flex:1"></span><button class="kt-btn" id="kt-copypage" type="button">Copy link</button><a class="kt-btn" id="kt-openpage" href="#" target="_blank" rel="noopener">Open</a></div>
 <p style="margin:0">Your code: <b id="kt-mycode" style="font-size:20px;color:var(--navy);letter-spacing:.06em"></b></p></div>
 <div class="kt-terms">
-<div class="kt-box"><span class="eyebrow">Your reward</span><div class="kt-amt">$15</div><ul>
-<li>For every new client who completes and pays for their first cleaning with your code</li>
+<div class="kt-box"><span class="eyebrow">Your reward</span><div class="kt-amt" id="kt-rate">5%</div><ul>
+<li id="kt-rate-li">5% of the booking for every new client who books with your code, once their first cleaning is completed and paid</li>
 <li>Repeat cleanings are not included</li>
 <li>No cap: refer as many new clients as you like</li>
 <li>Paid monthly</li></ul></div>
@@ -103,24 +103,24 @@
 <div class="kt-box"><b style="font-size:18px;color:var(--navy)">Need our COI for a building?</b><p style="margin:0">Our COI is ready, with General Liability and Workers' Comp. Email <a href="mailto:hello@cleancleanersnyc.com">hello@cleancleanersnyc.com</a> with the building's requirements and we will send it.</p>
 <div class="btns"><a class="btn btn-primary" href="sms:+19297605230">Text us about a client</a><a class="btn btn-ghost" href="tel:+19297605230">Call (929) 760-5230</a></div></div>
 </div></section></div>
-<script>(function(){var API="https://script.google.com/macros/s/AKfycbzot3P58sO5kxQg1OUbdwyDyrGSpRf2b8w4lz5jm2_kx1MHNu_L4P4YHZufperVEJa8qg/exec";var REWARD=15;var DEMO={ok:true,page:"https://www.cleancleanersnyc.com/partners/alex-grapstein/",partner:{name:"Alex",code:"ALEX20"},referrals:[
-{date:"Sep 12, 2026",client:"Rachel S.",service:"Move In Cleaning",status:"Paid",reward:15},
-{date:"Sep 27, 2026",client:"Michael T.",service:"Move Out Cleaning",status:"Paid",reward:15},
-{date:"Oct 4, 2026",client:"Priya K.",service:"Deep Cleaning",status:"Paid",reward:15},
-{date:"Oct 15, 2026",client:"David L.",service:"Move Out Cleaning",status:"Paid",reward:15},
-{date:"Oct 29, 2026",client:"Sofia M.",service:"Move In Cleaning",status:"Paid",reward:15},
-{date:"Nov 3, 2026",client:"James W.",service:"Deep Cleaning",status:"Completed",reward:15},
-{date:"Nov 9, 2026",client:"Emily R.",service:"Move In Cleaning",status:"Completed",reward:15},
-{date:"Nov 14, 2026",client:"Daniel C.",service:"Post Construction",status:"Completed",reward:15},
+<script>(function(){var API="https://script.google.com/macros/s/AKfycbzot3P58sO5kxQg1OUbdwyDyrGSpRf2b8w4lz5jm2_kx1MHNu_L4P4YHZufperVEJa8qg/exec";var REWARD=0;var DEMO={ok:true,page:"https://www.cleancleanersnyc.com/partners/alex-grapstein/",partner:{name:"Alex",code:"ALEX20"},referrals:[
+{date:"Sep 12, 2026",client:"Rachel S.",service:"Move In Cleaning",status:"Paid",reward:15.56},
+{date:"Sep 27, 2026",client:"Michael T.",service:"Move Out Cleaning",status:"Paid",reward:15.56},
+{date:"Oct 4, 2026",client:"Priya K.",service:"Deep Cleaning",status:"Paid",reward:11.56},
+{date:"Oct 15, 2026",client:"David L.",service:"Move Out Cleaning",status:"Paid",reward:17.16},
+{date:"Oct 29, 2026",client:"Sofia M.",service:"Move In Cleaning",status:"Paid",reward:15.56},
+{date:"Nov 3, 2026",client:"James W.",service:"Deep Cleaning",status:"Completed",reward:11.56},
+{date:"Nov 9, 2026",client:"Emily R.",service:"Move In Cleaning",status:"Completed",reward:15.56},
+{date:"Nov 14, 2026",client:"Daniel C.",service:"Post Construction",status:"Completed",reward:24.00},
 {date:"Nov 21, 2026",client:"Hannah B.",service:"Move Out Cleaning",status:"Booked",reward:0},
 {date:"Nov 24, 2026",client:"Lucas P.",service:"Deep Cleaning",status:"Booked",reward:0}]};var $=function(i){return document.getElementById(i)};
-function money(n){return "$"+n.toLocaleString("en-US")}
+function money(n){n=Math.round(n*100)/100;var d=n%1?2:0;return "$"+n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function err(m){var e=$("kt-err");e.textContent=m;e.style.display=m?"block":"none"}
 function cap(s){return String(s||"").toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase()})}var q=new URLSearchParams(location.search);if(q.get("c"))$("kt-code").value=q.get("c").toUpperCase();
 function show(d){var p=d.partner||{},r=d.referrals||[];var rv=function(x){return(x.reward===null||x.reward===undefined||x.reward==="")?REWARD:(Number(x.reward)||0)};
 var done=r.filter(function(x){return x.status==="Completed"||x.status==="Paid"}),paid=r.filter(function(x){return x.status==="Paid"});var sum=function(a){return a.reduce(function(s,x){return s+rv(x)},0)};
-$("kt-hello").textContent="Hi, "+cap((p.name||"partner").split(" ")[0])+"!";$("kt-mycode").textContent=p.code;
+if(p.rewardRule&&p.rewardRule.charAt(0)==="$"){$("kt-rate").textContent=p.rewardRule;$("kt-rate-li").textContent=p.rewardRule+" for every new client who completes and pays for their first cleaning with your code";}$("kt-hello").textContent="Hi, "+cap((p.name||"partner").split(" ")[0])+"!";$("kt-mycode").textContent=p.code;
 $("s-total").textContent=money(sum(done));$("s-paid").textContent=money(sum(paid));$("s-pending").textContent=money(sum(done)-sum(paid));$("s-clients").textContent=done.length;
 var link="https://www.cleancleanersnyc.com/gift/?c="+encodeURIComponent(p.code)+(p.name?"&n="+encodeURIComponent(cap(p.name)):"")+(p.company?"&co="+encodeURIComponent(p.company):"");
 var PAGES={ALEX20:"https://www.cleancleanersnyc.com/partners/alex-grapstein/"};if(d.page)link=d.page;else if(PAGES[p.code])link=PAGES[p.code];$("kt-page").textContent=link;$("kt-openpage").href=link;
