@@ -170,10 +170,10 @@
 var API_URL="https://script.google.com/macros/s/AKfycbzot3P58sO5kxQg1OUbdwyDyrGSpRf2b8w4lz5jm2_kx1MHNu_L4P4YHZufperVEJa8qg/exec";
 var REWARD=0;
 var DEMO={ok:true,partner:{name:"Maria",code:"DEMO",kitchen:"Done"},referrals:[
-{date:"Nov 8, 2026",client:"Jessica R.",service:"Deep Cleaning",status:"Completed",reward:20},
-{date:"Oct 30, 2026",client:"Daniel P.",service:"Move Out",status:"Paid",reward:20},
-{date:"Oct 12, 2026",client:"Ana M.",service:"Deep Cleaning",status:"Paid",reward:20},
-{date:"Nov 14, 2026",client:"Chris L.",service:"Premium Steam",status:"Booked",reward:0}]};
+{date:"Nov 8, 2026",client:"Jessica R.",service:"Deep Cleaning",status:"Completed",reward:null},
+{date:"Oct 30, 2026",client:"Daniel P.",service:"Move Out",status:"Paid",reward:null},
+{date:"Oct 12, 2026",client:"Ana M.",service:"Deep Cleaning",status:"Paid",reward:null},
+{date:"Nov 14, 2026",client:"Chris L.",service:"Premium Steam",status:"Booked",reward:null}]};
 var $=function(id){return document.getElementById(id)};
 function money(n){return "$"+n.toLocaleString("en-US")}
 function show(data){
@@ -232,7 +232,7 @@ $("pp-form").addEventListener("submit",function(ev){ev.preventDefault();err("");
  var code=$("pp-code").value.trim().toUpperCase(),pin=$("pp-pin").value.trim();
  try{localStorage.setItem("pp_code",code)}catch(e){}
  if(code==="DEMO"&&pin==="0000"&&location.protocol==="file:"){show(DEMO);return}
- if(code==="DEMO2"&&pin==="0000"&&location.protocol==="file:"){show({ok:true,partner:{name:"Maria",code:"DEMO2",version:"2",offer:"Creator Collaboration: Deep Cleaning at your personalized Creator Rate, 1 Instagram Story and 1 collaborative Reel.",agreement:"Signed",content:"Story posted, Reel due"},referrals:[{date:"Nov 8, 2026",client:"Jessica R.",service:"Deep Cleaning",status:"Completed",reward:10,first:true},{date:"Oct 30, 2026",client:"Daniel P.",service:"Move Out",status:"Reward paid",reward:10,first:true},{date:"Oct 12, 2026",client:"Ana M.",service:"Deep Cleaning",status:"Reward paid",reward:10,first:true},{date:"Nov 20, 2026",client:"Jessica R.",service:"Recurring Cleaning",status:"Completed",reward:0,first:false},{date:"Nov 14, 2026",client:"Chris L.",service:"Premium Steam",status:"Booked",reward:0,first:true}]});return}
+ if(code==="DEMO2"&&pin==="0000"&&location.protocol==="file:"){show({ok:true,partner:{name:"Maria",code:"DEMO2",version:"2",offer:"Creator Collaboration: Deep Cleaning at your personalized Creator Rate, 1 Instagram Story and 1 collaborative Reel.",agreement:"Signed",content:"Story posted, Reel due"},referrals:[{date:"Nov 8, 2026",client:"Jessica R.",service:"Deep Cleaning",status:"Completed",reward:null,first:true},{date:"Oct 30, 2026",client:"Daniel P.",service:"Move Out",status:"Reward paid",reward:null,first:true},{date:"Oct 12, 2026",client:"Ana M.",service:"Deep Cleaning",status:"Reward paid",reward:null,first:true},{date:"Nov 20, 2026",client:"Jessica R.",service:"Recurring Cleaning",status:"Completed",reward:null,first:false},{date:"Nov 14, 2026",client:"Chris L.",service:"Premium Steam",status:"Booked",reward:null,first:true}]});return}
  if(!API_URL){err("The portal is being set up. Please try again soon.");return}
  var b=$("pp-go");b.disabled=true;b.textContent="Loading...";
  fetch(API_URL+"?code="+encodeURIComponent(code)+"&pin="+encodeURIComponent(pin)).then(function(r){return r.json()}).then(function(d){if(d.ok)show(d);else err(d.error||"Code or PIN not found.")}).catch(function(){err("Could not connect. Please try again.")}).finally(function(){b.disabled=false;b.textContent="See my dashboard"});
