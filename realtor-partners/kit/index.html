@@ -89,8 +89,8 @@
 <div class="kt-link"><span id="kt-page" style="flex:1"></span><button class="kt-btn" id="kt-copypage" type="button">Copy link</button><a class="kt-btn" id="kt-openpage" href="#" target="_blank" rel="noopener">Open</a></div>
 <p style="margin:0">Your code: <b id="kt-mycode" style="font-size:20px;color:var(--navy);letter-spacing:.06em"></b></p></div>
 <div class="kt-terms">
-<div class="kt-box"><span class="eyebrow">Your reward</span><div class="kt-amt" id="kt-amt">Per new client</div><ul>
-<li>For every new client who completes and pays for their first cleaning with your code</li>
+<div class="kt-box"><span class="eyebrow">Your reward</span><div class="kt-amt" id="kt-amt">5%</div><ul>
+<li>Of every new client&rsquo;s booking, for every new client who completes and pays for their first cleaning with your code</li>
 <li>Repeat cleanings are not included</li>
 <li>No cap: refer as many new clients as you like</li>
 <li>Paid monthly</li></ul></div>
@@ -120,7 +120,7 @@ function err(m){var e=$("kt-err");e.textContent=m;e.style.display=m?"block":"non
 function cap(s){return String(s||"").toLowerCase().replace(/(^|\s)\S/g,function(c){return c.toUpperCase()})}var q=new URLSearchParams(location.search);if(q.get("c"))$("kt-code").value=q.get("c").toUpperCase();
 function show(d){var p=d.partner||{},r=d.referrals||[];var rv=function(x){return(x.reward===null||x.reward===undefined||x.reward==="")?REWARD:(Number(x.reward)||0)};
 var done=r.filter(function(x){return x.status==="Completed"||x.status==="Paid"}),paid=r.filter(function(x){return x.status==="Paid"});var sum=function(a){return a.reduce(function(s,x){return s+rv(x)},0)};
-if(p.reward){$("kt-amt").textContent=money(Number(p.reward))}$("kt-hello").textContent="Hi, "+cap((p.name||"partner").split(" ")[0])+"!";$("kt-mycode").textContent=p.code;
+$("kt-hello").textContent="Hi, "+cap((p.name||"partner").split(" ")[0])+"!";$("kt-mycode").textContent=p.code;
 $("s-total").textContent=money(sum(done));$("s-paid").textContent=money(sum(paid));$("s-pending").textContent=money(sum(done)-sum(paid));$("s-clients").textContent=done.length;
 var link="https://www.cleancleanersnyc.com/gift/?c="+encodeURIComponent(p.code)+(p.name?"&n="+encodeURIComponent(cap(p.name)):"")+(p.company?"&co="+encodeURIComponent(p.company):"");
 var PAGES={ALEX20:"https://www.cleancleanersnyc.com/partners/alex-grapstein/"};if(d.page)link=d.page;else if(PAGES[p.code])link=PAGES[p.code];$("kt-page").textContent=link;$("kt-openpage").href=link;
